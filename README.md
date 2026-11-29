@@ -1,144 +1,255 @@
 # GreenLedger AI
 
-GreenLedger AI is a decision-support machine-learning project for analysing financial inclusion and sustainable financing opportunities.
+> **Responsible-finance research prototype** combining financial-inclusion data with
+> country-level economic and environmental context.
 
-This project includes Global Findex profiling, an evaluated individual-level account-access model, a model-backed API and demo dashboard, and country-level Finance Track insights. Raw datasets are not committed. The profiling pipeline reads files in place and creates derived reports without changing source files.
+GreenLedger AI helps researchers and policymakers explore where financial-inclusion gaps
+and resource-efficiency context may warrant further investigation. It combines World
+Bank Global Findex estimates with selected IMF and World Bank indicators in a transparent
+dashboard.
 
-## Finance Track completion status
+**This is a research prototype, not a credit-decision or sustainability-rating system.**
+It does not determine loan eligibility, certify sustainable businesses, recommend
+investments, or claim environmental impact.
 
-| Requirement | Current status | Next deliverable |
-|---|---|---|
-| Individual/business financial-access prediction | Experimental individual Findex `account_fin` model; held-out regional error disparities are substantial | Keep out of eligibility decisions; investigate disparities before any wider use |
-| IMF macroeconomic and financial-access context | FAS and WEO exports processed into country-year features | Exact country-code/year matches reported |
-| Environmental indicators | Three World Bank indicators downloaded and processed | Coverage is reported separately for each indicator |
-| Integrated opportunity analysis | Country-level Findex, IMF, and environment table plus exploratory follow-up screen | Validate opportunity framework; it is not a business rating or investment recommendation |
-| Kaggle finance/sme data | Aggregate-only profile generated; not approved for predictive use | Verify provenance, synthetic status, consent, and outcome validity |
-| Country trend analysis | Country-level data is integrated and shown in the report/dashboard | Explain uneven coverage and avoid causal claims |
-| Sustainability opportunity framework | Separate measured indicators and within-year ranks available | Do not claim business-level sustainability |
-| API and frontend contract | Dashboard, aggregate-insights API, and experimental model endpoint | Complete final demo review; prominently retain model limitations |
+## Contents
 
-This status means the project has a country-level evidence table and demo dashboard, but it is not yet a complete sustainable-finance solution. The experimental individual account-access model has substantial region-level error differences and must not be used for eligibility decisions. The Kaggle candidate has sensitive applicant-like records and undocumented provenance, so it is limited to privacy-conscious aggregate profiling and is not used for predictive modeling. A verified business-level dataset/model, demonstrated environmental impact, and final competition proposal/pitch materials are still outstanding. See the [Kaggle assessment](docs/KAGGLE_DATASET_ASSESSMENT.md) and [Finance Track status](docs/FINANCE_TRACK_GAPS.md).
+- [Project status](#project-status)
+- [Quick start](#quick-start)
+- [What the prototype does](#what-the-prototype-does)
+- [Data and outputs](#data-and-outputs)
+- [Model evaluation and safeguards](#model-evaluation-and-safeguards)
+- [Command-line workflows](#command-line-workflows)
+- [Project structure](#project-structure)
+- [Documentation](#documentation)
+- [Limitations](#limitations)
 
-Submission-ready project framing and a proposed (not yet measured) pilot impact plan are in [docs/PROJECT_PROPOSAL_AND_IMPACT.md](docs/PROJECT_PROPOSAL_AND_IMPACT.md).
+## Project status
 
-Prepare IMF data if the source exports have changed:
+| Component | Status |
+|---|---|
+| Findex financial-inclusion analysis | Country-level survey-wave summaries and exploratory comparisons generated |
+| IMF and environmental context | FAS, WEO, and three World Bank environmental series processed and joined by exact country/year |
+| Exploratory country follow-up screen | Generated for 2021 using separate, transparent thresholds; not a recommendation |
+| Demo dashboard and API | Implemented; presents aggregate insights and an experimental Findex model endpoint |
+| Individual access model | Experimental only; substantial regional error disparities make it unsuitable for decisions |
+| Business-level sustainability assessment | Not implemented; no verified firm-level sustainability dataset is available |
+| Measured environmental impact | Not available; impact measures are proposed for a future pilot |
 
-```powershell
-py main.py --prepare-imf
-```
+The current analysis integrates **772 country/economy-year Findex observations**. Coverage
+varies by source, indicator, and survey wave. The Kaggle MSME CSV is restricted to
+aggregate-only profiling while its provenance and privacy basis remain unverified.
 
-Download and prepare three World Bank environmental indicators, preserving timestamped raw JSON snapshots:
+## Quick start
 
-```powershell
-py main.py --prepare-environment
-```
+### Requirements
 
-After both country-year tables are prepared, build exact country-code/year matches:
+- Windows PowerShell
+- Python 3.10 or later
+- Project data files in `data/raw/` for the data-processing workflows
 
-```powershell
-py main.py --build-opportunities
-```
+Raw datasets are not included in this project folder. See
+[Data sources](docs/DATA_SOURCES.md) for what belongs in each directory.
 
-The integrated table and matched-coverage report are written to `data/processed/country_opportunity_context.csv` and `reports/country_opportunity_coverage.json`. There is no composite sustainability score; separate within-year percentiles are exploratory country comparisons only.
+### Run the dashboard
 
-To profile the Kaggle MSME CSV without loading direct identifiers or saving applicant-level rows:
-
-```powershell
-py main.py --profile-kaggle-msme
-```
-
-This produces only an aggregate report at `reports/kaggle_msme_aggregate_profile.json`. Scheme eligibility flags are treated as unverified, publisher-provided rule outputs—not actual approvals, finance access, or population estimates. The raw CSV remains unchanged. Do not use the report as empirical evidence until provenance and privacy questions are resolved.
-
-Generate submission-ready country insights, SVG charts, and exploratory follow-up rows from the integrated data:
-
-```powershell
-py main.py --build-insights
-```
-
-Open `reports/finance_track/finance_track_insights.html`. The CSV outputs and the country follow-up list are linked/described in the report; the shortlist is not an investment recommendation.
-
-## API
-
-After training the Findex model with `py main.py --train-model`, start the API:
+From the project directory:
 
 ```powershell
-py -m uvicorn src.api.main:app --reload
+.\.venv\Scripts\python.exe -m uvicorn src.api.main:app --reload
 ```
 
-Open `http://127.0.0.1:8000/` for the demo dashboard, or
-`http://127.0.0.1:8000/docs` to try the endpoint directly. The dashboard reads aggregate
-report data from `GET /insights` and links only the generated SVG chart assets.
-`POST /predict/financial-access`
-accepts Findex-style individual features (`age`, `female`, `educ`, `inc_q`, `emp_in`,
-`urbanicity`, and `regionwb`) and returns an estimated formal-account-access probability.
-Use official Findex codebook category codes for the categorical features. The response is
-a survey-based estimate, not a loan eligibility, creditworthiness, or sustainability
-decision; its binary label uses a 0.5 threshold and its probability is not represented as
-calibrated. The endpoint returns HTTP 503 if the trained model file is unavailable.
+Open:
 
-## Project structure
+- Dashboard: <http://127.0.0.1:8000/>
+- Interactive API documentation: <http://127.0.0.1:8000/docs>
+- Health check: <http://127.0.0.1:8000/health>
 
-```text
-greenledger-ai/
-├── data/
-│   ├── raw/
-│   ├── processed/
-│   └── external/
-├── notebooks/
-├── src/
-│   ├── data/
-│   ├── features/
-│   ├── models/
-│   ├── analytics/
-│   └── api/
-├── models/
-├── reports/
-├── tests/
-├── docs/
-└── main.py
-```
+The repository includes a saved model and generated reports. If you need to retrain the
+model, see [Model training](#model-evaluation-and-safeguards). Press **Ctrl+C** in the
+terminal to stop the server.
 
-## Dataset setup
-
-No datasets are bundled in this workspace. Obtain and place them as documented in [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
-
-The World Bank Global Findex Microdata site distributes survey data in formats and access workflows that may require acceptance of terms. The website is: https://www.worldbank.org/en/publication/globalfindex
-
-The available World Bank API indicators can be downloaded without an account, for example from `https://api.worldbank.org/v2/country/all/indicator/{INDICATOR}?format=json&per_page=20000`.
-
-For Kaggle datasets, download through Kaggle's terms and place the original files under `data/raw/kaggle/`. Never commit credentials.
-
-## Run
+### Set up a fresh Python environment
 
 ```powershell
 py -m venv .venv
-.\\.venv\\Scripts\\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 py -m pip install -r requirements.txt
-py main.py
 ```
 
-To inspect available Findex files and generate a local data profile:
+## What the prototype does
 
-```powershell
-py main.py
-```
+1. **Explore financial inclusion:** summarize Global Findex formal-account ownership
+   estimates across available survey waves.
+2. **Add country context:** join Findex, IMF, and environmental data on exact country
+   codes and years; show coverage and missing observations.
+3. **Identify research questions:** surface country-year observations for possible
+   follow-up using separate indicators rather than an opaque composite score.
+4. **Demonstrate an experimental model:** estimate reported formal account access from
+   Findex individual survey features. This is not a loan eligibility prediction.
 
-The report is written to `reports/findex_data_profile.json`. The recommended first model target is the observed microdata field `account_fin`; see the profile and [data-source register](docs/DATA_SOURCES.md). Model training is intentionally not triggered by the profile command.
+## Data and outputs
 
-After reviewing the target definition, retrain and compare the baseline models with:
+### Sources used
+
+| Source | Use | Observation level |
+|---|---|---|
+| World Bank Global Findex individual microdata | Experimental `account_fin` model | Individual survey respondent |
+| World Bank Global Findex country database | Inclusion estimates and survey-wave summaries | Country/economy and survey year |
+| IMF Financial Access Survey (FAS) | Financial infrastructure and access context | Economy, indicator, and year |
+| IMF World Economic Outlook (WEO) | Macroeconomic context | Economy, indicator, and year |
+| World Bank Indicators API | Renewable-energy share, energy intensity, and CO₂ context | Country, indicator, and year |
+| Kaggle India MSME CSV | Restricted aggregate profile only | Applicant-like records; not used for model training |
+
+Country-level data is joined only on exact country-code/year matches. Missing years are
+not interpolated. Environmental country indicators must not be interpreted as the
+practices of a particular person or business.
+
+### Main generated outputs
+
+- [Country insights report](reports/finance_track/finance_track_insights.html)
+- [Machine-readable findings](reports/finance_track/finance_track_insights.json)
+- [Country opportunity context](data/processed/country_opportunity_context.csv)
+- [Coverage report](reports/country_opportunity_coverage.json)
+- [Exploratory follow-up rows](data/processed/finance_track_opportunity_candidates.csv)
+- [Model evaluation report](reports/financial_inclusion_evaluation.json)
+
+The 2021 follow-up screen currently contains 29 rows. It selects observations with lower
+formal account ownership and relatively favorable values on at least two measured
+environmental indicators. It is an exploratory research filter—not a sustainability
+certification, investment recommendation, or business assessment.
+
+## Model evaluation and safeguards
+
+The experimental model predicts the Global Findex `account_fin` target: reported formal
+financial-institution account access. It does **not** predict loan qualification,
+creditworthiness, or business sustainability.
+
+The latest evaluation uses survey weights and held-out economies. Overall held-out
+survey-weighted ROC-AUC is **0.837**, but regional false-positive rates range from **4.6%
+to 99.9%** at the 0.5 threshold. The high-income result repeats in grouped
+cross-validation. This substantial disparity means the model must **not** be used to
+approve or deny financial services. The dashboard displays subgroup counts, error rates,
+calibration summaries, threshold sensitivity, and validation details as research
+diagnostics—not as a fairness certification.
+
+To retrain and regenerate evaluation artifacts:
 
 ```powershell
 py main.py --train-model
 ```
 
-This compares logistic regression, a decision tree, and a random forest using survey weights and country-grouped cross-validation, then evaluates the selected model on economies held out from fitting. Outputs are saved to `models/financial_inclusion.joblib` and `reports/financial_inclusion_evaluation.json`. This model is for research and analytics only; it is not integrated into an automated credit decision.
+The pipeline compares logistic regression, a decision tree, and a random forest using
+survey-weighted, economy-grouped cross-validation, then evaluates the selected model on
+held-out economies. Outputs are saved to:
 
-## Scope and limitations
+- `models/financial_inclusion.joblib`
+- `reports/financial_inclusion_evaluation.json`
 
-- The platform does not make loan approvals or automated credit decisions.
-- Country-level environmental indicators must not be presented as evidence about an individual or business.
-- Survey weights and complex sampling designs must be accounted for before nationally representative conclusions or inference are made.
-- Association from a model is not evidence of causation.
-- A prediction target must be selected only after inspecting an actual dataset.
-#   G r e e n L e g e r - A I  
- 
+Model probabilities are not claimed to be calibrated for decisions. Subgroup Wilson
+intervals in the report are unweighted and do not account for the complex survey design.
+
+## Command-line workflows
+
+Run commands from the project root. They expect the relevant raw and processed data
+files to be present.
+
+### Profile local datasets
+
+```powershell
+py main.py
+```
+
+Writes `reports/findex_data_profile.json` when Findex files are available.
+
+### Prepare IMF country-year features
+
+```powershell
+py main.py --prepare-imf
+```
+
+### Download and prepare World Bank environmental indicators
+
+```powershell
+py main.py --prepare-environment
+```
+
+This workflow accesses the World Bank API and saves timestamped raw JSON snapshots.
+
+### Build the country-level integration
+
+After preparing IMF and environmental data:
+
+```powershell
+py main.py --build-opportunities
+```
+
+### Generate the country insights report and charts
+
+After the integration table exists:
+
+```powershell
+py main.py --build-insights
+```
+
+Open `reports/finance_track/finance_track_insights.html`.
+
+### Profile the Kaggle MSME CSV
+
+```powershell
+py main.py --profile-kaggle-msme
+```
+
+This creates `reports/kaggle_msme_aggregate_profile.json` without including applicant
+identifiers. The source contains sensitive fields and unverified publisher-generated
+eligibility outputs. Do not use it for prediction or publish row-level records unless
+provenance, privacy basis, and outcomes are verified.
+
+## Project structure
+
+```text
+data/
+  raw/                 Local source datasets (not committed)
+  processed/           Derived country-year tables
+docs/                  Data, methodology, proposal, and limitations
+models/                Saved experimental model
+notebooks/             Analysis notebooks
+reports/               Generated evaluations and insights
+src/
+  analytics/           Country-level integration and reporting
+  api/                 FastAPI service and dashboard
+  data/                Dataset profiling and preparation
+  features/            Model preprocessing
+  models/              Training and evaluation
+tests/                 Automated tests
+main.py                Data and model workflow command line
+```
+
+## Documentation
+
+- [Project proposal and impact framework](docs/PROJECT_PROPOSAL_AND_IMPACT.md)
+- [Finance Track status and remaining work](docs/FINANCE_TRACK_GAPS.md)
+- [Data source register](docs/DATA_SOURCES.md)
+- [Data dictionary](docs/DATA_DICTIONARY.md)
+- [Kaggle dataset assessment](docs/KAGGLE_DATASET_ASSESSMENT.md)
+
+## Limitations
+
+- Country-level associations are descriptive and do not establish causality.
+- Survey-wave country averages are not population-weighted global adult estimates.
+- Findex definitions and country coverage vary between waves; 2022 has unusually few
+  overall-country observations.
+- Environmental data coverage is incomplete and is not firm-level evidence.
+- The project has not measured reductions in energy use, water use, waste, or emissions.
+- No verified business-level sustainability or loan-outcome model has been built.
+- The Kaggle MSME candidate contains direct identifiers and sensitive socioeconomic and
+  financial data; its source provenance, consent basis, synthetic status, and outcome
+  validity are not established.
+- Any environmental impact metrics in the proposal are future pilot measures, not
+  achieved results.
+
+Run the test suite with:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
