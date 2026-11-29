@@ -1,0 +1,8 @@
+indicator,n,spearman_rho,interpretation,label
+renewable_energy_pct,121,-0.3665562454818685,negative rank association in this country-year sample; not a causal effect.,
+energy_intensity_mj_per_2021_ppp_gdp,129,-0.29181231061722257,negative rank association in this country-year sample; not a causal effect.,
+co2_emissions_tco2e_per_capita,126,0.8103319240082965,positive rank association in this country-year sample; not a causal effect.,
+weo_gross_domestic_product_gdp_per_capita_purchasing_power_parity_ppp_international_dollar_icp_benchmarks_2017_2021,121,0.8747135799930915,positive rank association in this country-year sample; not a causal effect.,GDP per capita (PPP)
+weo_gross_domestic_product_gdp_constant_prices_percent_change,121,0.14702689520527387,positive rank association in this country-year sample; not a causal effect.,GDP growth
+weo_all_items_consumer_price_index_cpi_period_average_percent_change,121,-0.3897973838078436,negative rank association in this country-year sample; not a causal effect.,Inflation
+weo_unemployment_rate,87,-0.4250148084020595,negative rank association in this country-year sample; not a causal effect.,Unemployment

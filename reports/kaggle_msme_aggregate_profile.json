@@ -1,0 +1,492 @@
+{
+  "source_file": "data\\raw\\kaggle\\entp_profile_with_schemes.csv",
+  "source_bytes": 8613732,
+  "source_modified": false,
+  "rows": 20600,
+  "source_columns": 73,
+  "analysis_level": "aggregate-only; one row per reported group/summary",
+  "direct_identifiers_loaded": false,
+  "excluded_columns": [
+    "Applicant_ID",
+    "Full_Name",
+    "Date_of_Birth",
+    "Mobile_Number",
+    "Gender",
+    "Scheduled_Caste_Self_Declaration",
+    "State",
+    "District",
+    "Language_Proficiency",
+    "all recommendation, routing, and loan-decision output fields"
+  ],
+  "group_suppression_minimum_rows": 25,
+  "feature_missing_counts": {
+    "Primary_Income_Source": 0,
+    "Existing_Loans_Liabilities": 0,
+    "Bank_Account_Status": 0,
+    "Savings_Habit": 6837,
+    "Highest_Education_Level": 0,
+    "Vocational_Training_Completed": 0,
+    "Digital_Literacy_Level": 0,
+    "Project_Type_Category": 3144,
+    "Business_Stage": 3144,
+    "Business_Location_Type": 0,
+    "Market_Demand_Self_Assessment": 0,
+    "Access_to_Electricity": 0,
+    "Access_to_Clean_Water": 0,
+    "Self_Help_Group_Membership": 0,
+    "Access_to_Community_Support_Network": 0,
+    "Previous_Govt_Scheme_Beneficiary": 0,
+    "Family_Business_Background": 0,
+    "Smartphone_Ownership": 0,
+    "Internet_Access_Quality": 3729,
+    "Collateral_Availability": 0,
+    "Annual_Family_Income": 0,
+    "Existing_Loan_Amount_INR": 13586,
+    "Estimated_Project_Cost": 3142,
+    "Years_of_Experience": 3144,
+    "Number_of_Employees_Planned": 3144,
+    "Distance_to_Nearest_Bank_km": 0
+  },
+  "numeric_feature_summary": {
+    "Annual_Family_Income": {
+      "valid_rows": 20600,
+      "missing_rows": 0,
+      "minimum": 20000.0,
+      "median": 270114.0,
+      "maximum": 1499999.0
+    },
+    "Existing_Loan_Amount_INR": {
+      "valid_rows": 7014,
+      "missing_rows": 13586,
+      "minimum": 221.0,
+      "median": 67186.5,
+      "maximum": 547786.0
+    },
+    "Estimated_Project_Cost": {
+      "valid_rows": 17458,
+      "missing_rows": 3142,
+      "minimum": 5000.0,
+      "median": 446709.5,
+      "maximum": 11991033.0
+    },
+    "Years_of_Experience": {
+      "valid_rows": 17456,
+      "missing_rows": 3144,
+      "minimum": 0.0,
+      "median": 8.0,
+      "maximum": 30.0
+    },
+    "Number_of_Employees_Planned": {
+      "valid_rows": 17456,
+      "missing_rows": 3144,
+      "minimum": 0.0,
+      "median": 3.0,
+      "maximum": 14.0
+    },
+    "Distance_to_Nearest_Bank_km": {
+      "valid_rows": 20600,
+      "missing_rows": 0,
+      "minimum": 0.5,
+      "median": 13.26,
+      "maximum": 45.0
+    }
+  },
+  "publisher_eligibility_flag_summary": {
+    "is_eligible_NSFDC-MFS": {
+      "valid_rows": 20600,
+      "missing_rows": 0,
+      "positive_rows": 2130,
+      "positive_rate": 0.10339805825242719
+    },
+    "is_eligible_NSFDC-TL": {
+      "valid_rows": 20600,
+      "missing_rows": 0,
+      "positive_rows": 4728,
+      "positive_rate": 0.2295145631067961
+    },
+    "is_eligible_NSFDC-AMY": {
+      "valid_rows": 20600,
+      "missing_rows": 0,
+      "positive_rows": 2130,
+      "positive_rate": 0.10339805825242719
+    },
+    "is_eligible_NSFDC-UNY": {
+      "valid_rows": 20600,
+      "missing_rows": 0,
+      "positive_rows": 3947,
+      "positive_rate": 0.1916019417475728
+    },
+    "is_eligible_NSFDC-ELS": {
+      "valid_rows": 20600,
+      "missing_rows": 0,
+      "positive_rows": 1826,
+      "positive_rate": 0.08864077669902913
+    },
+    "is_eligible_MUDRA-PMMY": {
+      "valid_rows": 20600,
+      "missing_rows": 0,
+      "positive_rows": 12155,
+      "positive_rate": 0.5900485436893204
+    },
+    "is_eligible_PMEGP": {
+      "valid_rows": 20600,
+      "missing_rows": 0,
+      "positive_rows": 573,
+      "positive_rate": 0.027815533980582525
+    },
+    "is_eligible_PMEGP-UPG": {
+      "valid_rows": 20600,
+      "missing_rows": 0,
+      "positive_rows": 180,
+      "positive_rate": 0.008737864077669903
+    },
+    "is_eligible_SCLCSS": {
+      "valid_rows": 20600,
+      "missing_rows": 0,
+      "positive_rows": 571,
+      "positive_rate": 0.027718446601941747
+    },
+    "is_eligible_NSSH-PF": {
+      "valid_rows": 20600,
+      "missing_rows": 0,
+      "positive_rows": 4298,
+      "positive_rate": 0.2086407766990291
+    }
+  },
+  "mudra_eligibility_flag_rates_by_non_sensitive_feature": {
+    "Primary_Income_Source": [
+      {
+        "group": "Agriculture",
+        "rows": 4142,
+        "eligibility_flag_rate": 0.5965717044905843
+      },
+      {
+        "group": "Other",
+        "rows": 4155,
+        "eligibility_flag_rate": 0.5937424789410349
+      },
+      {
+        "group": "Salaried",
+        "rows": 4094,
+        "eligibility_flag_rate": 0.5854909623839766
+      },
+      {
+        "group": "Small Business",
+        "rows": 4082,
+        "eligibility_flag_rate": 0.581577658010779
+      },
+      {
+        "group": "Wage Labour",
+        "rows": 4127,
+        "eligibility_flag_rate": 0.5926823358371699
+      }
+    ],
+    "Existing_Loans_Liabilities": [
+      {
+        "group": "No",
+        "rows": 13586,
+        "eligibility_flag_rate": 0.5327543059031355
+      },
+      {
+        "group": "Yes",
+        "rows": 7014,
+        "eligibility_flag_rate": 0.7010265183917879
+      }
+    ],
+    "Bank_Account_Status": [
+      {
+        "group": "Current",
+        "rows": 3116,
+        "eligibility_flag_rate": 0.5901797175866496
+      },
+      {
+        "group": "No",
+        "rows": 980,
+        "eligibility_flag_rate": 0.5928571428571429
+      },
+      {
+        "group": "Savings",
+        "rows": 16504,
+        "eligibility_flag_rate": 0.5898570043625788
+      }
+    ],
+    "Savings_Habit": [
+      {
+        "group": "Occasional",
+        "rows": 6823,
+        "eligibility_flag_rate": 0.595046167375055
+      },
+      {
+        "group": "Regular",
+        "rows": 6940,
+        "eligibility_flag_rate": 0.5851585014409222
+      }
+    ],
+    "Highest_Education_Level": [
+      {
+        "group": "Below Class VIII",
+        "rows": 1751,
+        "eligibility_flag_rate": 0.5870930896630497
+      },
+      {
+        "group": "Class VIII",
+        "rows": 3146,
+        "eligibility_flag_rate": 0.6013986013986014
+      },
+      {
+        "group": "Class X",
+        "rows": 4405,
+        "eligibility_flag_rate": 0.5845629965947786
+      },
+      {
+        "group": "Class XII",
+        "rows": 4415,
+        "eligibility_flag_rate": 0.5927519818799547
+      },
+      {
+        "group": "Diploma",
+        "rows": 3161,
+        "eligibility_flag_rate": 0.5950648528946536
+      },
+      {
+        "group": "Graduate",
+        "rows": 1788,
+        "eligibility_flag_rate": 0.5861297539149888
+      },
+      {
+        "group": "Illiterate",
+        "rows": 991,
+        "eligibility_flag_rate": 0.58627648839556
+      },
+      {
+        "group": "Postgraduate",
+        "rows": 943,
+        "eligibility_flag_rate": 0.5652173913043478
+      }
+    ],
+    "Vocational_Training_Completed": [
+      {
+        "group": "No",
+        "rows": 13292,
+        "eligibility_flag_rate": 0.5910321998194402
+      },
+      {
+        "group": "Yes",
+        "rows": 7308,
+        "eligibility_flag_rate": 0.5882594417077176
+      }
+    ],
+    "Digital_Literacy_Level": [
+      {
+        "group": "High",
+        "rows": 5037,
+        "eligibility_flag_rate": 0.5886440341473099
+      },
+      {
+        "group": "Low",
+        "rows": 8116,
+        "eligibility_flag_rate": 0.5892065056678166
+      },
+      {
+        "group": "Medium",
+        "rows": 7447,
+        "eligibility_flag_rate": 0.5919162078689405
+      }
+    ],
+    "Project_Type_Category": [
+      {
+        "group": "Agriculture-allied",
+        "rows": 89,
+        "eligibility_flag_rate": 0.0
+      },
+      {
+        "group": "Manufacturing",
+        "rows": 6042,
+        "eligibility_flag_rate": 0.6971201588877854
+      },
+      {
+        "group": "Service Sector",
+        "rows": 6955,
+        "eligibility_flag_rate": 0.699784327821711
+      },
+      {
+        "group": "Small Trade",
+        "rows": 4251,
+        "eligibility_flag_rate": 0.7071277346506705
+      },
+      {
+        "group": "Transport",
+        "rows": 119,
+        "eligibility_flag_rate": 0.5882352941176471
+      }
+    ],
+    "Business_Stage": [
+      {
+        "group": "Existing",
+        "rows": 7001,
+        "eligibility_flag_rate": 0.6920439937151835
+      },
+      {
+        "group": "Expansion",
+        "rows": 2617,
+        "eligibility_flag_rate": 0.7019487963316775
+      },
+      {
+        "group": "Idea Stage",
+        "rows": 7838,
+        "eligibility_flag_rate": 0.698264863485583
+      }
+    ],
+    "Business_Location_Type": [
+      {
+        "group": "Rural",
+        "rows": 9423,
+        "eligibility_flag_rate": 0.5907884962326223
+      },
+      {
+        "group": "Semi-Urban",
+        "rows": 4188,
+        "eligibility_flag_rate": 0.6033906399235912
+      },
+      {
+        "group": "Urban",
+        "rows": 6989,
+        "eligibility_flag_rate": 0.5810559450565174
+      }
+    ],
+    "Market_Demand_Self_Assessment": [
+      {
+        "group": "No active market",
+        "rows": 6843,
+        "eligibility_flag_rate": 0.5845389449072045
+      },
+      {
+        "group": "Not sure",
+        "rows": 6829,
+        "eligibility_flag_rate": 0.5954019622199443
+      },
+      {
+        "group": "Yes there is demand",
+        "rows": 6928,
+        "eligibility_flag_rate": 0.5902136258660509
+      }
+    ],
+    "Access_to_Electricity": [
+      {
+        "group": "No",
+        "rows": 1632,
+        "eligibility_flag_rate": 0.5526960784313726
+      },
+      {
+        "group": "Yes",
+        "rows": 18968,
+        "eligibility_flag_rate": 0.5932623365668495
+      }
+    ],
+    "Access_to_Clean_Water": [
+      {
+        "group": "No",
+        "rows": 2977,
+        "eligibility_flag_rate": 0.5972455492106147
+      },
+      {
+        "group": "Yes",
+        "rows": 17623,
+        "eligibility_flag_rate": 0.5888327753503944
+      }
+    ],
+    "Self_Help_Group_Membership": [
+      {
+        "group": "No",
+        "rows": 15798,
+        "eligibility_flag_rate": 0.5872262311685024
+      },
+      {
+        "group": "Yes",
+        "rows": 4802,
+        "eligibility_flag_rate": 0.5993336109954186
+      }
+    ],
+    "Access_to_Community_Support_Network": [
+      {
+        "group": "No",
+        "rows": 10258,
+        "eligibility_flag_rate": 0.5907584324429713
+      },
+      {
+        "group": "Yes",
+        "rows": 10342,
+        "eligibility_flag_rate": 0.5893444208083543
+      }
+    ],
+    "Previous_Govt_Scheme_Beneficiary": [
+      {
+        "group": "No",
+        "rows": 18029,
+        "eligibility_flag_rate": 0.5671418270564091
+      },
+      {
+        "group": "Yes",
+        "rows": 2571,
+        "eligibility_flag_rate": 0.750680669000389
+      }
+    ],
+    "Family_Business_Background": [
+      {
+        "group": "No",
+        "rows": 15572,
+        "eligibility_flag_rate": 0.5904829180580529
+      },
+      {
+        "group": "Yes",
+        "rows": 5028,
+        "eligibility_flag_rate": 0.588703261734288
+      }
+    ],
+    "Smartphone_Ownership": [
+      {
+        "group": "No",
+        "rows": 6177,
+        "eligibility_flag_rate": 0.5866925692083536
+      },
+      {
+        "group": "Yes",
+        "rows": 14423,
+        "eligibility_flag_rate": 0.5914858212577134
+      }
+    ],
+    "Internet_Access_Quality": [
+      {
+        "group": "Good",
+        "rows": 10106,
+        "eligibility_flag_rate": 0.5890560063328716
+      },
+      {
+        "group": "Poor",
+        "rows": 6765,
+        "eligibility_flag_rate": 0.5998521803399852
+      }
+    ],
+    "Collateral_Availability": [
+      {
+        "group": "No",
+        "rows": 12778,
+        "eligibility_flag_rate": 0.5717639693222727
+      },
+      {
+        "group": "Yes",
+        "rows": 7822,
+        "eligibility_flag_rate": 0.6199181794937356
+      }
+    ]
+  },
+  "limitations": [
+    "Kaggle publisher describes eligibility and scheme outputs as rule-based.",
+    "No traceable source, data-generation method, observation period, consent basis, or verified disbursement outcome was found.",
+    "Rows may be synthetic; this has not been confirmed.",
+    "Eligibility flags are not evidence of actual application, qualification, approval, or finance access.",
+    "The grouped values are descriptive of this downloaded file and are not population estimates.",
+    "Do not interpret the flag as a real-world eligibility prediction or loan recommendation.",
+    "The file contains direct identifiers and sensitive socioeconomic data; none are included in this report."
+  ]
+}

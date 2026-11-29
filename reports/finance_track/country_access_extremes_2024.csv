@@ -1,0 +1,21 @@
+country_code,country_name,year,formal_account_ownership_rate,renewable_energy_pct,energy_intensity_mj_per_2021_ppp_gdp,co2_emissions_tco2e_per_capita,access_group
+MDG,Madagascar,2024,0.0945326625355516,,,0.146494805123461,lowest observed rates
+MWI,Malawi,2024,0.124066910444222,,,0.221419380007265,lowest observed rates
+NER,Niger,2024,0.126669935650172,,,0.118901709547783,lowest observed rates
+COD,"Congo, Dem. Rep.",2024,0.135068648234481,,,0.0568247825820182,lowest observed rates
+LBR,Liberia,2024,0.138832555942459,,,0.154485706553412,lowest observed rates
+COG,"Congo, Rep.",2024,0.147200013718558,,,1.33536271579755,lowest observed rates
+TCD,Chad,2024,0.150020897881618,,,0.142508619707364,lowest observed rates
+SLE,Sierra Leone,2024,0.150133411940838,,,0.16915022896262,lowest observed rates
+CIV,Cote d'Ivoire,2024,0.168252204502837,,,0.589054440955677,lowest observed rates
+GIN,Guinea,2024,0.16903357058626,,,0.352794025802477,lowest observed rates
+ISL,Iceland,2024,0.998548358099717,,,8.5199194837855,highest observed rates
+FIN,Finland,2024,0.99842681813058,,,5.53521221243539,highest observed rates
+AUT,Austria,2024,0.995084974640411,,,6.32278424603578,highest observed rates
+GBR,United Kingdom,2024,0.992843092777584,,,4.22077337220883,highest observed rates
+FRA,France,2024,0.991902372350206,,,4.00355772602595,highest observed rates
+NLD,Netherlands,2024,0.99171512250031,,,6.60188395966651,highest observed rates
+LTU,Lithuania,2024,0.989947155941499,,,4.49056496639174,highest observed rates
+EST,Estonia,2024,0.989011091256392,,,7.75936884491537,highest observed rates
+SVN,Slovenia,2024,0.987472573239817,,,6.26652251574692,highest observed rates
+DNK,Denmark,2024,0.986505141065248,,,4.2782054919933,highest observed rates

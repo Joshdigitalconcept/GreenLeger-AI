@@ -1,0 +1,26 @@
+{
+  "source": "IMF FAS and WEO",
+  "selected_fas_indicators": [
+    "Branches excluding headquarters",
+    "Automated teller machines (ATMs)",
+    "Deposit accounts",
+    "Loan accounts",
+    "Registered mobile money agent outlets",
+    "Registered mobile money accounts",
+    "Outstanding deposits",
+    "Outstanding loans"
+  ],
+  "selected_weo_indicators": [
+    "Gross domestic product (GDP), Constant prices, Percent change",
+    "Gross domestic product (GDP), Per capita, purchasing power parity (PPP) international dollar, ICP benchmarks 2017-2021",
+    "All Items, Consumer price index (CPI), Period average, percent change",
+    "Unemployment rate"
+  ],
+  "raw_files_modified": false,
+  "unmatched_or_missing": {},
+  "country_name_mismatch_count": 0,
+  "processed_rows": 10128,
+  "processed_economies": 214,
+  "country_code_source": "Three-character economy prefix from IMF SERIES_CODE; normalized uppercase",
+  "output": "data\\processed\\imf_country_year.csv"
+}

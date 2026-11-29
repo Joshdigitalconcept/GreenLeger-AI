@@ -1,0 +1,70 @@
+{
+  "source": "World Bank Global Findex 2025",
+  "raw_files_modified": false,
+  "individual_microdata": {
+    "file": "data\\raw\\findex\\findex_microdata_2025_labelled_update112425.csv",
+    "bytes": 50424392,
+    "rows": 144090,
+    "columns": 199,
+    "years": {
+      "2024": 144090
+    },
+    "economies": 140,
+    "unique_respondent_ids": 144090,
+    "duplicate_respondent_ids": 0,
+    "selected_predictor_missing_counts": {
+      "educ": 588,
+      "emp_in": 4020,
+      "inc_q": 1020,
+      "urbanicity": 2526
+    },
+    "target": "account_fin",
+    "target_counts": {
+      "0": 48118,
+      "1": 95972
+    },
+    "target_unweighted_positive_rate": 0.6660559372614339,
+    "target_weighted_positive_rate": 0.6404625182770458,
+    "weight_column": "wgt"
+  },
+  "country_database": {
+    "file": "data\\raw\\findex\\GlobalFindexDatabase2025.csv",
+    "bytes": 17643094,
+    "rows": 8577,
+    "columns": 438,
+    "years": {
+      "2011": 1516,
+      "2014": 1686,
+      "2017": 1734,
+      "2021": 1483,
+      "2022": 176,
+      "2024": 1982
+    },
+    "economies": 174,
+    "group_counts": {
+      "age_cat": 1510,
+      "all": 772,
+      "education": 1508,
+      "gender": 1510,
+      "income": 1484,
+      "laborforce": 1490,
+      "urbanicity": 303
+    },
+    "group2_counts": {
+      "age 25+": 755,
+      "ages 15-24": 755,
+      "all": 772,
+      "in laborforce": 745,
+      "men": 755,
+      "out of laborforce": 745,
+      "poorest 40%": 742,
+      "prim edu or less": 754,
+      "richest 60%": 742,
+      "rural": 151,
+      "secondary edu or more": 754,
+      "urban": 152,
+      "women": 755
+    },
+    "duplicate_country_year_group_group2_keys": 0
+  }
+}

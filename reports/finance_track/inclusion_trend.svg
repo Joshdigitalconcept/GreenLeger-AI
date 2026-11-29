@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" viewBox="0 0 760 390" role="img" aria-labelledby="title desc">
+<title id="title">Median country formal account ownership by Findex survey wave</title>
+<desc id="desc">Bars represent discrete survey waves, not a continuous annual trend. Country coverage and definitions vary.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="78" y="24" font-family="Arial" font-size="16" font-weight="bold" fill="#163a35">Median formal account ownership by survey wave (discrete waves)</text>
+<line x1="78" y1="318.0" x2="732" y2="318.0" stroke="#dce5e2"/>
+<text x="66" y="322.0" text-anchor="end" font-family="Arial" font-size="11" fill="#445">0%</text>
+<line x1="78" y1="248.0" x2="732" y2="248.0" stroke="#dce5e2"/>
+<text x="66" y="252.0" text-anchor="end" font-family="Arial" font-size="11" fill="#445">25%</text>
+<line x1="78" y1="178.0" x2="732" y2="178.0" stroke="#dce5e2"/>
+<text x="66" y="182.0" text-anchor="end" font-family="Arial" font-size="11" fill="#445">50%</text>
+<line x1="78" y1="108.0" x2="732" y2="108.0" stroke="#dce5e2"/>
+<text x="66" y="112.0" text-anchor="end" font-family="Arial" font-size="11" fill="#445">75%</text>
+<line x1="78" y1="38.0" x2="732" y2="38.0" stroke="#dce5e2"/>
+<text x="66" y="42.0" text-anchor="end" font-family="Arial" font-size="11" fill="#445">100%</text>
+<rect x="104.2" y="209.6" width="56.7" height="108.4" fill="#15946a"/>
+<text x="132.5" y="201.6" text-anchor="middle" font-family="Arial" font-size="11" fill="#163a35">39%</text>
+<text x="132.5" y="342" text-anchor="middle" font-family="Arial" font-size="11" fill="#445">2011</text>
+<text x="132.5" y="359" text-anchor="middle" font-family="Arial" font-size="10" fill="#667">n=156</text>
+<rect x="213.2" y="172.4" width="56.7" height="145.6" fill="#15946a"/>
+<text x="241.5" y="164.4" text-anchor="middle" font-family="Arial" font-size="11" fill="#163a35">52%</text>
+<text x="241.5" y="342" text-anchor="middle" font-family="Arial" font-size="11" fill="#445">2014</text>
+<text x="241.5" y="359" text-anchor="middle" font-family="Arial" font-size="10" fill="#667">n=154</text>
+<rect x="322.2" y="156.4" width="56.7" height="161.6" fill="#15946a"/>
+<text x="350.5" y="148.4" text-anchor="middle" font-family="Arial" font-size="11" fill="#163a35">58%</text>
+<text x="350.5" y="342" text-anchor="middle" font-family="Arial" font-size="11" fill="#445">2017</text>
+<text x="350.5" y="359" text-anchor="middle" font-family="Arial" font-size="10" fill="#667">n=158</text>
+<rect x="431.2" y="120.7" width="56.7" height="197.3" fill="#15946a"/>
+<text x="459.5" y="112.7" text-anchor="middle" font-family="Arial" font-size="11" fill="#163a35">70%</text>
+<text x="459.5" y="342" text-anchor="middle" font-family="Arial" font-size="11" fill="#445">2021</text>
+<text x="459.5" y="359" text-anchor="middle" font-family="Arial" font-size="10" fill="#667">n=135</text>
+<rect x="540.2" y="225.3" width="56.7" height="92.7" fill="#15946a"/>
+<text x="568.5" y="217.3" text-anchor="middle" font-family="Arial" font-size="11" fill="#163a35">33%</text>
+<text x="568.5" y="342" text-anchor="middle" font-family="Arial" font-size="11" fill="#445">2022</text>
+<text x="568.5" y="359" text-anchor="middle" font-family="Arial" font-size="10" fill="#667">n=16</text>
+<rect x="649.2" y="120.5" width="56.7" height="197.5" fill="#15946a"/>
+<text x="677.5" y="112.5" text-anchor="middle" font-family="Arial" font-size="11" fill="#163a35">71%</text>
+<text x="677.5" y="342" text-anchor="middle" font-family="Arial" font-size="11" fill="#445">2024</text>
+<text x="677.5" y="359" text-anchor="middle" font-family="Arial" font-size="10" fill="#667">n=153</text>
+<text x="380.0" y="380" text-anchor="middle" font-family="Arial" font-size="11" fill="#445">Survey wave (country coverage and outcome definition vary)</text>
+</svg>

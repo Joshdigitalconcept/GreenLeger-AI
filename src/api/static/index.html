@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f2">
+  <title>GreenLedger AI | Finance access insights</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172f2a;
+      --muted: #64746e;
+      --green: #176b52;
+      --green-dark: #10513f;
+      --mint: #e7f2ec;
+      --paper: #fff;
+      --line: #dce5df;
+      --amber: #80530b;
+      --amber-bg: #fff5dc;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f5f7f2; color: var(--ink); line-height: 1.55; }
+    header { padding: 22px max(24px, calc((100% - 1120px) / 2)); background: var(--paper); border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 1.08rem; font-weight: 750; letter-spacing: -.02em; }
+    .brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 11px; background: var(--green); color: white; }
+    .brand small { display: block; color: var(--muted); font-size: .73rem; font-weight: 500; letter-spacing: .02em; }
+    main { width: min(1120px, calc(100% - 40px)); margin: 42px auto 72px; }
+    .eyebrow { color: var(--green); text-transform: uppercase; font-size: .75rem; font-weight: 800; letter-spacing: .12em; }
+    h1 { max-width: 760px; margin: 8px 0 12px; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.08; letter-spacing: -.045em; }
+    .lead { max-width: 720px; margin: 0; color: var(--muted); font-size: 1.08rem; }
+    .notice { margin: 26px 0 30px; padding: 14px 17px; border: 1px solid #ead8a8; border-radius: 12px; background: var(--amber-bg); color: #604916; font-size: .91rem; }
+    .risk-notice { margin: 14px 0; padding: 12px 14px; border: 1px solid #e8c1bb; border-radius: 10px; background: #fff0ed; color: #7d3025; font-size: .84rem; }
+    .grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 20px; align-items: start; }
+    .card { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); box-shadow: 0 8px 28px #173a2910; }
+    .card-body { padding: 22px; }
+    h2 { margin: 0; font-size: 1.2rem; letter-spacing: -.02em; }
+    .card-intro { margin: 7px 0 20px; color: var(--muted); font-size: .9rem; }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 13px 12px; }
+    label { display: block; color: #344a43; font-size: .78rem; font-weight: 700; }
+    input { width: 100%; margin-top: 5px; padding: 10px 11px; border: 1px solid #cbd8d0; border-radius: 8px; background: white; color: var(--ink); font: inherit; }
+    input:focus { outline: 3px solid #176b5226; border-color: var(--green); }
+    input::placeholder { color: #a0aca5; }
+    .hint { margin: 14px 0 0; color: var(--muted); font-size: .77rem; }
+    button { width: 100%; margin-top: 17px; padding: 12px 16px; border: 0; border-radius: 9px; background: var(--green); color: white; font: inherit; font-weight: 750; cursor: pointer; }
+    button:hover { background: var(--green-dark); }
+    button:disabled { opacity: .6; cursor: wait; }
+    .error { margin: 12px 0 0; color: #a03326; font-size: .88rem; }
+    .result { margin-top: 17px; padding: 17px; border-radius: 11px; background: var(--mint); }
+    .result[hidden], .error[hidden] { display: none; }
+    .probability { margin: 5px 0; color: var(--green-dark); font-size: 2rem; font-weight: 800; letter-spacing: -.04em; }
+    .result p { margin: 0; color: #405b50; font-size: .86rem; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
+    .metric { padding: 15px; border: 1px solid var(--line); border-radius: 11px; background: #fbfcfa; }
+    .metric strong { display: block; color: var(--green-dark); font-size: 1.35rem; letter-spacing: -.03em; }
+    .metric span { color: var(--muted); font-size: .75rem; }
+    .section { margin-top: 22px; }
+    .section h3 { margin: 0 0 12px; font-size: 1rem; }
+    .chart { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: white; }
+    .extremes { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .extremes h4 { margin: 0 0 6px; font-size: .84rem; }
+    .extremes ol { margin: 0; padding-left: 20px; color: #43564f; font-size: .82rem; }
+    .extremes li { padding: 3px 0; }
+    .subgroup-table { width: 100%; border-collapse: collapse; font-size: .76rem; }
+    .subgroup-table th, .subgroup-table td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+    .subgroup-table th { color: var(--muted); font-weight: 700; }
+    .table-scroll { overflow-x: auto; }
+    .fineprint { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; }
+    .loading { color: var(--muted); font-size: .9rem; }
+    @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { main { margin-top: 28px; } .metrics { grid-template-columns: 1fr; } .fields { gap: 10px; } .extremes { grid-template-columns: 1fr; } .card-body { padding: 18px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="brand-mark" aria-hidden="true">G</span><span>GreenLedger AI<small>Finance access &amp; sustainability insights</small></span></div>
+  </header>
+  <main>
+    <p class="eyebrow">Finance Track · Research demo</p>
+    <h1>Financial access, viewed with context.</h1>
+    <p class="lead">Explore a survey-based estimate of formal account access alongside country-level inclusion and environmental indicators.</p>
+    <div class="notice"><strong>Important scope:</strong> The predictor is trained on individual Global Findex survey records. It does not assess creditworthiness, loan qualification, a business, or sustainability. Country-level comparisons are not individual-level evidence.</div>
+    <div class="grid">
+      <section class="card" aria-labelledby="predict-title">
+        <div class="card-body">
+          <h2 id="predict-title">Explore an account-access estimate</h2>
+          <p class="card-intro">Enter any known 2024 Findex respondent features. Leave unknown fields blank; the model applies its training-time imputation.</p>
+          <form id="prediction-form">
+            <div class="fields">
+              <label>Age <input name="age" type="number" min="15" max="120" step="1" placeholder="e.g. 35"></label>
+              <label>Female category code <input name="female" type="number" step="1" placeholder="Codebook value"></label>
+              <label>Education category code <input name="educ" type="number" step="1" placeholder="Codebook value"></label>
+              <label>Income quintile code <input name="inc_q" type="number" step="1" placeholder="Codebook value"></label>
+              <label>Employment category code <input name="emp_in" type="number" step="1" placeholder="Codebook value"></label>
+              <label>Urbanicity category code <input name="urbanicity" type="number" step="1" placeholder="Codebook value"></label>
+              <label>World Bank region code <input name="regionwb" type="number" step="1" placeholder="Codebook value"></label>
+            </div>
+            <p class="hint">For category values, consult the official Findex codebook. Do not enter names, contact details, or other identifying information.</p>
+            <button id="submit-button" type="submit">Estimate access probability</button>
+          </form>
+          <p class="error" id="prediction-error" role="alert" hidden></p>
+          <div class="result" id="prediction-result" aria-live="polite" hidden>
+            <p>Estimated probability of formal account access</p>
+            <div class="probability" id="probability"></div>
+            <p id="classification"></p>
+            <p class="hint">This is an uncalibrated model probability—not a personal financial decision.</p>
+          </div>
+        </div>
+      </section>
+      <section class="card" aria-labelledby="insights-title">
+        <div class="card-body">
+          <h2 id="insights-title">Country-level snapshot</h2>
+          <p class="card-intro">Global Findex country/economy estimates and matched environmental context.</p>
+          <div class="loading" id="insights-loading" role="status">Loading aggregate findings…</div>
+          <div id="insights-content" hidden>
+            <div class="metrics">
+              <div class="metric"><strong id="latest-median"></strong><span>2024 median account ownership</span></div>
+              <div class="metric"><strong id="latest-coverage"></strong><span>economies in 2024 wave</span></div>
+              <div class="metric"><strong id="candidate-count"></strong><span>exploratory 2021 follow-up rows</span></div>
+            </div>
+            <div class="section">
+              <h3>Inclusion by discrete survey wave</h3>
+              <img class="chart" src="/insights/charts/inclusion_trend.svg" alt="Median account ownership by Global Findex survey wave">
+            </div>
+            <div class="section">
+              <h3>Examples with lowest account ownership in the latest wave</h3>
+              <div class="extremes">
+                <div><h4>Country/economy examples</h4><ol id="lowest-countries"></ol></div>
+                <div><h4>Matched 2021 associations</h4><ol id="correlations"></ol></div>
+              </div>
+            </div>
+            <div class="section">
+              <h3>Model error rates by respondent subgroup</h3>
+              <p class="card-intro">Survey-weighted point estimates on held-out economies at the model's 0.5 threshold. Bracketed intervals are unweighted Wilson intervals and do not account for survey design. Category codes follow the Findex codebook.</p>
+              <div class="risk-notice" id="subgroup-risk" role="note"></div>
+              <p class="card-intro" id="calibration-summary"></p>
+              <div id="subgroup-tables"></div>
+              <div class="section">
+                <h4>Threshold sensitivity (regional weighted FPR range)</h4>
+                <div class="table-scroll" id="threshold-table"></div>
+              </div>
+              <div class="section">
+                <h4>Alternative country-grouped validation</h4>
+                <p class="card-intro">Regional false-positive rates across the selected model's three cross-validation folds; each fold holds out economies from model fitting.</p>
+                <div class="table-scroll" id="cv-table"></div>
+              </div>
+            </div>
+            <p class="fineprint">Wave summaries are unweighted across available economy estimates. Coverage varies: the 2022 wave contains only 16 economies, and the 2024 Findex account definition changed. Environmental correlations are unadjusted descriptions, not causal findings. The exploratory follow-up rows are not recommendations or sustainability certifications.</p>
+          </div>
+          <p class="error" id="insights-error" role="alert" hidden></p>
+        </div>
+      </section>
+    </div>
+    <p class="fineprint">Research prototype only. No credit approvals, loan offers, investment recommendations, or business sustainability ratings are generated. <a href="/docs">API documentation</a></p>
+  </main>
+  <script>
+    const form = document.querySelector("#prediction-form");
+    const submitButton = document.querySelector("#submit-button");
+    const predictionError = document.querySelector("#prediction-error");
+    const predictionResult = document.querySelector("#prediction-result");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      predictionError.hidden = true;
+      predictionResult.hidden = true;
+      const payload = {};
+      for (const [key, value] of new FormData(form).entries()) {
+        if (value !== "") payload[key] = Number(value);
+      }
+      if (Object.keys(payload).length === 0) {
+        predictionError.textContent = "Enter at least one feature before requesting an estimate.";
+        predictionError.hidden = false;
+        return;
+      }
+      submitButton.disabled = true;
+      submitButton.textContent = "Estimating…";
+      try {
+        const response = await fetch("/predict/financial-access", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.detail || "The estimate could not be generated.");
+        document.querySelector("#probability").textContent =
+          `${(result.estimated_account_access_probability * 100).toFixed(1)}%`;
+        document.querySelector("#classification").textContent =
+          `Model threshold label: ${result.estimated_account_access ? "access estimate above 50%" : "access estimate below 50%"}.`;
+        predictionResult.hidden = false;
+      } catch (error) {
+        predictionError.textContent = error.message || "The estimate could not be generated.";
+        predictionError.hidden = false;
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Estimate access probability";
+      }
+    });
+
+    function addListItems(target, items, formatter) {
+      const list = document.querySelector(target);
+      for (const item of items) {
+        const entry = document.createElement("li");
+        entry.textContent = formatter(item);
+        list.append(entry);
+      }
+    }
+
+    function renderSubgroups(report) {
+      const container = document.querySelector("#subgroup-tables");
+      for (const [feature, result] of Object.entries(report.subgroup_metrics.by_feature)) {
+        const heading = document.createElement("h4");
+        heading.textContent = `${feature} category`;
+        container.append(heading);
+        const table = document.createElement("table");
+        table.className = "subgroup-table";
+        const header = document.createElement("thead");
+        const headerRow = document.createElement("tr");
+        for (const label of ["Code", "Rows", "Negatives", "FP count", "FPR (weighted)", "FPR (95% Wilson)"]) {
+          const cell = document.createElement("th");
+          cell.textContent = label;
+          headerRow.append(cell);
+        }
+        header.append(headerRow);
+        table.append(header);
+        const body = document.createElement("tbody");
+        for (const group of result.groups) {
+          const row = document.createElement("tr");
+          const values = [
+            group.group,
+            group.rows.toLocaleString(),
+            group.negative_rows.toLocaleString(),
+            group.false_positive_count.toLocaleString(),
+            group.false_positive_rate,
+            group.false_positive_rate_unweighted_wilson_95,
+          ];
+          for (let index = 0; index < values.length; index += 1) {
+            const cell = document.createElement(index === 0 ? "th" : "td");
+            const value = values[index];
+            if (index === 4) {
+              cell.textContent = value === null ? "n/a" : `${(value * 100).toFixed(1)}%`;
+            } else if (index === 5) {
+              cell.textContent = value === null ? "n/a" :
+                `${(value[0] * 100).toFixed(1)}–${(value[1] * 100).toFixed(1)}%`;
+            } else {
+              cell.textContent = value;
+            }
+            row.append(cell);
+          }
+          body.append(row);
+        }
+        table.append(body);
+        container.append(table);
+        if (result.excluded_small_group_count > 0) {
+          const note = document.createElement("p");
+          note.className = "hint";
+          note.textContent = `${result.excluded_small_group_count} category group(s) below the minimum support of ${result.minimum_group_rows} rows were omitted.`;
+          container.append(note);
+        }
+      }
+    }
+
+    function renderSubgroupRisk(report) {
+      const regionGroups = report.subgroup_metrics.by_feature?.regionwb?.groups || [];
+      const rates = regionGroups
+        .map((group) => group.false_positive_rate)
+        .filter((rate) => typeof rate === "number" && Number.isFinite(rate));
+      const warning = document.querySelector("#subgroup-risk");
+      if (rates.length < 2) {
+        warning.textContent = "Subgroup error-rate comparisons are incomplete; individual model estimates should not be used for decisions.";
+        return;
+      }
+      const minimum = (Math.min(...rates) * 100).toFixed(1);
+      const maximum = (Math.max(...rates) * 100).toFixed(1);
+      warning.textContent =
+        `Important evaluation finding: survey-weighted regional false-positive rates ranged from ${minimum}% to ${maximum}% on the held-out test split. This substantial difference indicates uneven model errors; do not use individual estimates to approve or deny services.`;
+    }
+
+    function renderCalibration(report) {
+      const calibration = report.calibration;
+      if (!calibration) {
+        document.querySelector("#calibration-summary").textContent =
+          "Calibration diagnostics are unavailable.";
+        return;
+      }
+      document.querySelector("#calibration-summary").textContent =
+        `Held-out survey-weighted Brier score: ${calibration.survey_weighted_brier_score.toFixed(3)}; expected calibration error: ${calibration.survey_weighted_expected_calibration_error.toFixed(3)}. Descriptive only; no survey-design confidence intervals.`;
+    }
+
+    function renderThresholds(report) {
+      const container = document.querySelector("#threshold-table");
+      const table = document.createElement("table");
+      table.className = "subgroup-table";
+      const thresholds = report.threshold_sensitivity?.thresholds || [];
+      const rows = [["Threshold", "Overall TPR", "Overall FPR", "Regional FPR range"]];
+      for (const item of thresholds) {
+        const regionalRates = item.by_group.map((group) => group.false_positive_rate)
+          .filter((rate) => typeof rate === "number");
+        const range = regionalRates.length
+          ? `${(Math.min(...regionalRates) * 100).toFixed(1)}–${(Math.max(...regionalRates) * 100).toFixed(1)}%`
+          : "n/a";
+        rows.push([
+          `${(item.threshold * 100).toFixed(0)}%`,
+          item.overall_survey_weighted.true_positive_rate,
+          item.overall_survey_weighted.false_positive_rate,
+          range,
+        ]);
+      }
+      const header = document.createElement("thead");
+      const headerRow = document.createElement("tr");
+      for (const value of rows[0]) {
+        const cell = document.createElement("th");
+        cell.textContent = value;
+        headerRow.append(cell);
+      }
+      header.append(headerRow);
+      table.append(header);
+      const body = document.createElement("tbody");
+      for (const rowData of rows.slice(1)) {
+        const row = document.createElement("tr");
+        rowData.forEach((value, index) => {
+          const cell = document.createElement("td");
+          cell.textContent = index === 1 || index === 2
+            ? (value === null ? "n/a" : `${(value * 100).toFixed(1)}%`)
+            : value;
+          row.append(cell);
+        });
+        body.append(row);
+      }
+      table.append(body);
+      container.append(table);
+    }
+
+    function renderCrossValidation(report) {
+      const selectedFolds = report.validation.selected_model_folds || [];
+      const rows = [];
+      selectedFolds.forEach((fold, index) => {
+        for (const group of fold.regional_subgroups?.groups || []) {
+          rows.push({
+            fold: index + 1,
+            region: group.group,
+            rows: group.rows,
+            falsePositiveCount: group.false_positive_count,
+            falsePositiveRate: group.false_positive_rate,
+          });
+        }
+      });
+      const container = document.querySelector("#cv-table");
+      if (rows.length === 0) {
+        container.textContent = "Cross-validation subgroup diagnostics are unavailable.";
+        return;
+      }
+      const table = document.createElement("table");
+      table.className = "subgroup-table";
+      const header = document.createElement("thead");
+      const headerRow = document.createElement("tr");
+      for (const label of ["Fold", "Region", "Rows", "FP count", "Weighted FPR"]) {
+        const cell = document.createElement("th");
+        cell.textContent = label;
+        headerRow.append(cell);
+      }
+      header.append(headerRow);
+      table.append(header);
+      const body = document.createElement("tbody");
+      for (const item of rows) {
+        const row = document.createElement("tr");
+        for (const value of [
+          item.fold,
+          item.region,
+          item.rows.toLocaleString(),
+          item.falsePositiveCount.toLocaleString(),
+          item.falsePositiveRate === null ? "n/a" : `${(item.falsePositiveRate * 100).toFixed(1)}%`,
+        ]) {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          row.append(cell);
+        }
+        body.append(row);
+      }
+      table.append(body);
+      container.append(table);
+    }
+
+    async function loadInsights() {
+      const loading = document.querySelector("#insights-loading");
+      try {
+        const response = await fetch("/insights");
+        const report = await response.json();
+        if (!response.ok) throw new Error(report.detail || "Aggregate report unavailable.");
+        const latest = report.survey_wave_summary.find(
+          (wave) => wave.year === report.latest_survey_wave,
+        );
+        if (!latest) throw new Error("Latest survey-wave summary is missing.");
+        document.querySelector("#latest-median").textContent =
+          `${(latest.median * 100).toFixed(1)}%`;
+        document.querySelector("#latest-coverage").textContent =
+          latest.economies.toLocaleString();
+        document.querySelector("#candidate-count").textContent =
+          report.opportunity_screen.candidate_rows.toLocaleString();
+        addListItems("#lowest-countries", report.latest_wave_lowest_access_examples,
+          (item) => `${item.country_name} · ${(item.formal_account_ownership_rate * 100).toFixed(1)}%`);
+        addListItems("#correlations", report.environment_correlations_with_account_ownership,
+          (item) => `${item.indicator.replaceAll("_", " ")} · ρ = ${item.spearman_rho.toFixed(2)} (n=${item.n})`);
+        document.querySelector("#insights-content").hidden = false;
+        const subgroupResponse = await fetch("/model/subgroups");
+        const subgroups = await subgroupResponse.json();
+        if (!subgroupResponse.ok) throw new Error(subgroups.detail || "Model subgroup evaluation unavailable.");
+        renderSubgroupRisk(subgroups);
+        renderSubgroups(subgroups);
+        renderCalibration(subgroups);
+        renderThresholds(subgroups);
+        renderCrossValidation(subgroups);
+      } catch (error) {
+        document.querySelector("#insights-error").textContent =
+          `${error.message || "Aggregate report unavailable."} Run the report-generation command and refresh.`;
+        document.querySelector("#insights-error").hidden = false;
+      } finally {
+        loading.hidden = true;
+      }
+    }
+
+    loadInsights();
+  </script>
+</body>
+</html>

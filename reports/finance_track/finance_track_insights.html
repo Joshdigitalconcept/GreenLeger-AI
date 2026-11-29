@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GreenLedger AI | Finance Track insights</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:1080px;margin:32px auto;padding:0 20px;color:#183a34;line-height:1.55}
+h1,h2{color:#12684f} .notice{background:#f1f7f4;padding:14px 18px;border-left:5px solid #15946a}
+table{border-collapse:collapse;width:100%;margin:16px 0 28px}th,td{border:1px solid #d5e0dc;padding:8px;text-align:left}th{background:#edf5f1}
+img{max-width:100%;height:auto;border:1px solid #e1e8e5;margin:8px 0 24px}
+.small{color:#536761;font-size:.92em} code{background:#f1f4f3;padding:2px 4px}
+</style></head><body>
+<h1>GreenLedger AI: Finance Track country insights</h1>
+<p class="notice"><strong>Decision-support research only.</strong> Country-level findings do not describe an individual or business. Correlations are not causal. This report does not recommend credit or investment decisions.</p>
+<h2>Financial inclusion across survey waves</h2>
+<p>The chart and table show unweighted summaries across available country/economy estimates using the Findex formal financial-institution account ownership field. Bars show discrete survey waves, not a continuous annual time series.</p>
+<img src="inclusion_trend.svg" alt="Median formal account ownership by survey wave">
+<table><thead><tr><th>Survey year</th><th>Economies</th><th>Median estimate</th><th>Mean estimate</th></tr></thead><tbody><tr><td>2011</td><td>156</td><td>38.7%</td><td>45.9%</td></tr><tr><td>2014</td><td>154</td><td>52.0%</td><td>53.6%</td></tr><tr><td>2017</td><td>158</td><td>57.7%</td><td>58.2%</td></tr><tr><td>2021</td><td>135</td><td>70.5%</td><td>65.1%</td></tr><tr><td>2022</td><td>16</td><td>33.1%</td><td>31.7%</td></tr><tr><td>2024</td><td>153</td><td>70.5%</td><td>63.7%</td></tr></tbody></table>
+<h3>Lowest and highest observed rates in 2024</h3>
+<p>These are country/economy-level survey estimates and do not rank individuals or businesses.</p>
+<table><thead><tr><th>Lowest-access economy</th><th>Account estimate</th></tr></thead><tbody><tr><td>South Sudan</td><td>5.5%</td></tr><tr><td>Afghanistan</td><td>9.7%</td></tr><tr><td>Guinea</td><td>13.8%</td></tr><tr><td>Sierra Leone</td><td>13.8%</td></tr><tr><td>Iraq</td><td>15.8%</td></tr></tbody></table>
+<table><thead><tr><th>Highest-access economy</th><th>Account estimate</th></tr></thead><tbody><tr><td>Iceland</td><td>100.0%</td></tr><tr><td>Denmark</td><td>100.0%</td></tr><tr><td>Germany</td><td>100.0%</td></tr><tr><td>Austria</td><td>100.0%</td></tr><tr><td>United Kingdom</td><td>99.8%</td></tr></tbody></table>
+<h2>Inclusion and environmental context (2021)</h2>
+<p>Spearman associations are computed only over country-years with both values observed. They are descriptive and unadjusted.</p>
+<img src="inclusion_vs_renewables_2021.svg" alt="Account ownership compared with renewable energy use">
+<table><thead><tr><th>Indicator</th><th>Matched n</th><th>Spearman rho</th><th>Interpretation</th></tr></thead><tbody><tr><td>Renewable energy consumption (%)</td><td>121</td><td>-0.367</td><td>negative rank association in this country-year sample; not a causal effect.</td></tr><tr><td>Energy intensity (MJ per 2021 PPP GDP)</td><td>129</td><td>-0.292</td><td>negative rank association in this country-year sample; not a causal effect.</td></tr><tr><td>CO2 emissions excluding LULUCF (t CO2e per capita)</td><td>126</td><td>0.810</td><td>positive rank association in this country-year sample; not a causal effect.</td></tr></tbody></table>
+<h2>Exploratory country follow-up screen</h2>
+<p>29 country-year rows meet both stated thresholds in 2021: account ownership at or below the observed 25th percentile (threshold 37.5%) and at least two of three environmental favorable percentiles at or above the matched-country median. The indicators remain separate; this rule is a research shortlist only—not a sustainability certification, investment recommendation, or business-level assessment.</p>
+<p>Candidate table: <code>data\processed\finance_track_opportunity_candidates.csv</code></p>
+<h2>Limitations</h2><ul><li>Survey-wave means/medians are unweighted across economy-level estimates, not global adult-population estimates.</li><li>Country/economy coverage varies by wave; 2022 has unusually few overall-country observations.</li><li>The 2024 Findex account definition changed; comparisons over time are descriptive and not a clean causal trend.</li><li>Environment indicators are country-level, not firm or individual practices.</li><li>Only matched observed years are used; no interpolation is performed.</li><li>Spearman associations are descriptive, unadjusted, and not causal.</li><li>The candidate screen is an exploratory shortlist based on transparent independent thresholds, not a composite sustainability score or investment recommendation.</li><li>The Kaggle MSME candidate is excluded because its provenance and privacy basis remain unverified.</li></ul>
+<p class="small">Companion machine-readable report: <code>finance_track_insights.json</code>. CSV tables and SVG charts are in this report folder.</p>
+</body></html>

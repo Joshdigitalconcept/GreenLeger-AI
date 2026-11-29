@@ -1,0 +1,81 @@
+{
+  "download": {
+    "source": "World Bank Indicators API v2",
+    "requested_years": [
+      2011,
+      2024
+    ],
+    "raw_files_modified": true,
+    "indicators": {
+      "EG.FEC.RNEW.ZS": {
+        "label": "Renewable energy consumption (% of total final energy consumption)",
+        "last_updated": "2026-11-11",
+        "returned_observations": 3724,
+        "raw_snapshot": "data\\raw\\world_bank_environment\\EG.FEC.RNEW.ZS_20261128T175534Z.json",
+        "api_url": "https://api.worldbank.org/v2/country/all/indicator/EG.FEC.RNEW.ZS?format=json&per_page=20000&date=2011%3A2024"
+      },
+      "EG.EGY.PRIM.PP.KD": {
+        "label": "Energy intensity level of primary energy (MJ/$2021 PPP GDP)",
+        "last_updated": "2026-11-11",
+        "returned_observations": 3724,
+        "raw_snapshot": "data\\raw\\world_bank_environment\\EG.EGY.PRIM.PP.KD_20261128T175534Z.json",
+        "api_url": "https://api.worldbank.org/v2/country/all/indicator/EG.EGY.PRIM.PP.KD?format=json&per_page=20000&date=2011%3A2024"
+      },
+      "EN.GHG.CO2.PC.CE.AR5": {
+        "label": "CO2 emissions excluding LULUCF per capita (t CO2e/capita)",
+        "last_updated": "2026-11-11",
+        "returned_observations": 3724,
+        "raw_snapshot": "data\\raw\\world_bank_environment\\EN.GHG.CO2.PC.CE.AR5_20261128T175534Z.json",
+        "api_url": "https://api.worldbank.org/v2/country/all/indicator/EN.GHG.CO2.PC.CE.AR5?format=json&per_page=20000&date=2011%3A2024"
+      }
+    }
+  },
+  "preparation": {
+    "source": "World Bank Indicators API v2",
+    "indicator_definitions": {
+      "EG.FEC.RNEW.ZS": {
+        "label": "Renewable energy consumption (% of total final energy consumption)",
+        "source_snapshot": "data\\raw\\world_bank_environment\\EG.FEC.RNEW.ZS_20261128T175534Z.json",
+        "rows_with_iso3": 3654,
+        "rows_without_iso3_excluded": 70,
+        "higher_is_better_for_comparison": true
+      },
+      "EG.EGY.PRIM.PP.KD": {
+        "label": "Energy intensity level of primary energy (MJ/$2021 PPP GDP)",
+        "source_snapshot": "data\\raw\\world_bank_environment\\EG.EGY.PRIM.PP.KD_20261128T175534Z.json",
+        "rows_with_iso3": 3654,
+        "rows_without_iso3_excluded": 70,
+        "higher_is_better_for_comparison": false
+      },
+      "EN.GHG.CO2.PC.CE.AR5": {
+        "label": "CO2 emissions excluding LULUCF per capita (t CO2e/capita)",
+        "source_snapshot": "data\\raw\\world_bank_environment\\EN.GHG.CO2.PC.CE.AR5_20261128T175534Z.json",
+        "rows_with_iso3": 3654,
+        "rows_without_iso3_excluded": 70,
+        "higher_is_better_for_comparison": false
+      }
+    },
+    "raw_files_modified": false,
+    "excluded_aggregates_without_iso3": 210,
+    "processed_rows": 3654,
+    "processed_country_codes": 261,
+    "year_coverage": [
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "output": "data\\processed\\world_bank_environment_country_year.csv",
+    "normalization": "No composite sustainability score is created. Indicator columns remain measured values; comparative ranks are calculated separately by year."
+  }
+}

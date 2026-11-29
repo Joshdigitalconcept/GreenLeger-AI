@@ -1,0 +1,3178 @@
+{
+  "source_file": "data\\raw\\findex\\findex_microdata_2025_labelled_update112425.csv",
+  "target": "account_fin",
+  "target_definition": "Global Findex 2025 codebook account_fin indicator; 2024 microdata edition",
+  "target_class_interpretation": {
+    "1": "Respondent reported formal financial institution account access.",
+    "0": "Respondent did not report formal financial institution account access.",
+    "false_positive": "Model estimates account access for a respondent whose observed account_fin target is 0."
+  },
+  "features": [
+    "age",
+    "female",
+    "educ",
+    "inc_q",
+    "emp_in",
+    "urbanicity",
+    "regionwb"
+  ],
+  "excluded_outcome_related_fields": [
+    "account",
+    "account_mob",
+    "dig_account",
+    "borrowed",
+    "saved",
+    "anydigpayment"
+  ],
+  "survey_weight": "wgt",
+  "split_method": "StratifiedGroupKFold: one held-out economy fold",
+  "training_rows": 108524,
+  "test_rows": 35566,
+  "training_economies": [
+    "ALB",
+    "ARM",
+    "AUS",
+    "AUT",
+    "AZE",
+    "BFA",
+    "BGD",
+    "BGR",
+    "BHR",
+    "BIH",
+    "BLZ",
+    "BOL",
+    "BRA",
+    "BWA",
+    "CAN",
+    "CHE",
+    "CHL",
+    "CIV",
+    "CMR",
+    "COD",
+    "COG",
+    "COL",
+    "COM",
+    "CRI",
+    "CYP",
+    "CZE",
+    "DEU",
+    "DNK",
+    "DOM",
+    "ECU",
+    "EST",
+    "ETH",
+    "FIN",
+    "FRA",
+    "GAB",
+    "GHA",
+    "GIN",
+    "GRC",
+    "GTM",
+    "HKG",
+    "HUN",
+    "IDN",
+    "IND",
+    "IRL",
+    "IRN",
+    "IRQ",
+    "ISL",
+    "ISR",
+    "JOR",
+    "JPN",
+    "KGZ",
+    "KHM",
+    "KOR",
+    "LBN",
+    "LBR",
+    "LBY",
+    "LKA",
+    "LSO",
+    "LTU",
+    "MDA",
+    "MDG",
+    "MEX",
+    "MKD",
+    "MLT",
+    "MNE",
+    "MNG",
+    "MOZ",
+    "MRT",
+    "MUS",
+    "MWI",
+    "MYS",
+    "NGA",
+    "NIC",
+    "NLD",
+    "NOR",
+    "NZL",
+    "OMN",
+    "PAK",
+    "PAN",
+    "PER",
+    "POL",
+    "PRT",
+    "PRY",
+    "PSE",
+    "RUS",
+    "SAU",
+    "SEN",
+    "SGP",
+    "SLE",
+    "SRB",
+    "SVK",
+    "SWE",
+    "SWZ",
+    "TGO",
+    "THA",
+    "TJK",
+    "TUN",
+    "TWN",
+    "UGA",
+    "URY",
+    "USA",
+    "UZB",
+    "VNM",
+    "XKX",
+    "ZAF",
+    "ZMB",
+    "ZWE"
+  ],
+  "test_economies": [
+    "ARG",
+    "BEL",
+    "BEN",
+    "CHN",
+    "DZA",
+    "EGY",
+    "ESP",
+    "GBR",
+    "GEO",
+    "GMB",
+    "HND",
+    "HRV",
+    "ITA",
+    "KAZ",
+    "KEN",
+    "KWT",
+    "LAO",
+    "LVA",
+    "MAR",
+    "MLI",
+    "NAM",
+    "NER",
+    "NPL",
+    "PHL",
+    "ROU",
+    "SLV",
+    "SVN",
+    "TCD",
+    "TTO",
+    "TUR",
+    "TZA",
+    "UKR",
+    "VEN"
+  ],
+  "cross_validation": {
+    "logistic_regression": {
+      "folds": [
+        {
+          "accuracy": 0.7601266513811551,
+          "precision": 0.8221468279921518,
+          "recall": 0.8192668024439919,
+          "f1": 0.8207042885706125,
+          "confusion_matrix": [
+            [
+              7735,
+              4351
+            ],
+            [
+              4437,
+              20113
+            ]
+          ],
+          "roc_auc": 0.8324480412441319,
+          "survey_weighted": {
+            "accuracy": 0.7633644383874042,
+            "precision": 0.8235046141211478,
+            "recall": 0.8069122208805113,
+            "f1": 0.8151239889339927,
+            "confusion_matrix": [
+              [
+                8854.83785405966,
+                4096.080667982374
+              ],
+              [
+                4573.299841082789,
+                19111.781948857508
+              ]
+            ],
+            "roc_auc": 0.8366912837128396
+          },
+          "regional_subgroups": {
+            "minimum_group_rows": 100,
+            "excluded_small_group_count": 0,
+            "decision_threshold": 0.5,
+            "groups": [
+              {
+                "group": "East Asia & Pacific (excluding high income)",
+                "rows": 1068,
+                "positive_rows": 564,
+                "negative_rows": 504,
+                "survey_weight_sum": 1067.9999999829993,
+                "positive_survey_weight_sum": 559.5455654222907,
+                "negative_survey_weight_sum": 508.4544345607086,
+                "observed_access_rate": 0.5239190687558031,
+                "predicted_access_rate": 0.9644217806554917,
+                "true_positive_count": 551,
+                "false_negative_count": 13,
+                "false_positive_count": 486,
+                "true_negative_count": 18,
+                "true_positive_weight": 540.7404115695647,
+                "false_negative_weight": 18.80515385272594,
+                "false_positive_weight": 489.2620501541044,
+                "true_negative_weight": 19.19238440660419,
+                "true_positive_rate": 0.9663920956311508,
+                "false_positive_rate": 0.9622534821174568,
+                "false_negative_rate": 0.0336079043688491,
+                "false_positive_rate_unweighted": 0.9642857142857143,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.9442558884657114,
+                  0.9772915588159389
+                ]
+              },
+              {
+                "group": "Europe & Central Asia (excluding high income)",
+                "rows": 4000,
+                "positive_rows": 3016,
+                "negative_rows": 984,
+                "survey_weight_sum": 4000.00000000577,
+                "positive_survey_weight_sum": 2733.389548701998,
+                "negative_survey_weight_sum": 1266.6104513037717,
+                "observed_access_rate": 0.6833473871745138,
+                "predicted_access_rate": 0.7604646670905869,
+                "true_positive_count": 2718,
+                "false_negative_count": 298,
+                "false_positive_count": 677,
+                "true_negative_count": 307,
+                "true_positive_weight": 2291.9078510903137,
+                "false_negative_weight": 441.4816976116848,
+                "false_positive_weight": 749.9508172764218,
+                "true_negative_weight": 516.6596340273497,
+                "true_positive_rate": 0.8384856275530392,
+                "false_positive_rate": 0.5920927120919207,
+                "false_negative_rate": 0.16151437244696087,
+                "false_positive_rate_unweighted": 0.6880081300813008,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.658376079961106,
+                  0.7161779506438797
+                ]
+              },
+              {
+                "group": "High income",
+                "rows": 14047,
+                "positive_rows": 13185,
+                "negative_rows": 862,
+                "survey_weight_sum": 14047.000311981858,
+                "positive_survey_weight_sum": 13098.205226590102,
+                "negative_survey_weight_sum": 948.7950853917561,
+                "observed_access_rate": 0.9324556799089376,
+                "predicted_access_rate": 1.0,
+                "true_positive_count": 13185,
+                "false_negative_count": 0,
+                "false_positive_count": 862,
+                "true_negative_count": 0,
+                "true_positive_weight": 13098.205226590102,
+                "false_negative_weight": 0.0,
+                "false_positive_weight": 948.7950853917561,
+                "true_negative_weight": 0.0,
+                "true_positive_rate": 1.0,
+                "false_positive_rate": 1.0,
+                "false_negative_rate": 0.0,
+                "false_positive_rate_unweighted": 1.0,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.9955633230754203,
+                  0.9999999999999999
+                ]
+              },
+              {
+                "group": "Latin America & Caribbean (excluding high income)",
+                "rows": 5509,
+                "positive_rows": 3505,
+                "negative_rows": 2004,
+                "survey_weight_sum": 5509.000000002528,
+                "positive_survey_weight_sum": 3503.82996870267,
+                "negative_survey_weight_sum": 2005.1700312998591,
+                "observed_access_rate": 0.6360192355601855,
+                "predicted_access_rate": 0.4198668986852726,
+                "true_positive_count": 1878,
+                "false_negative_count": 1627,
+                "false_positive_count": 585,
+                "true_negative_count": 1419,
+                "true_positive_weight": 1850.567149598446,
+                "false_negative_weight": 1653.262819104224,
+                "false_positive_weight": 462.4795952597826,
+                "true_negative_weight": 1542.6904360400763,
+                "true_positive_rate": 0.5281555229929259,
+                "false_positive_rate": 0.23064358036509175,
+                "false_negative_rate": 0.47184447700707405,
+                "false_positive_rate_unweighted": 0.29191616766467066,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.2724239578917975,
+                  0.31220460113305193
+                ]
+              },
+              {
+                "group": "Middle East & North Africa (excluding high income)",
+                "rows": 2010,
+                "positive_rows": 661,
+                "negative_rows": 1349,
+                "survey_weight_sum": 2009.9999999956472,
+                "positive_survey_weight_sum": 604.3175535009128,
+                "negative_survey_weight_sum": 1405.6824464947344,
+                "observed_access_rate": 0.3006554992548366,
+                "predicted_access_rate": 0.3865151200803952,
+                "true_positive_count": 439,
+                "false_negative_count": 222,
+                "false_positive_count": 450,
+                "true_negative_count": 899,
+                "true_positive_weight": 370.61658041524777,
+                "false_negative_weight": 233.70097308566505,
+                "false_positive_weight": 406.27881094466403,
+                "true_negative_weight": 999.4036355500702,
+                "true_positive_rate": 0.6132811768716693,
+                "false_positive_rate": 0.2890260257270602,
+                "false_negative_rate": 0.3867188231283307,
+                "false_positive_rate_unweighted": 0.3335804299481097,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.30892396378877507,
+                  0.35918200896031216
+                ]
+              },
+              {
+                "group": "South Asia",
+                "rows": 1000,
+                "positive_rows": 288,
+                "negative_rows": 712,
+                "survey_weight_sum": 1000.0000000032425,
+                "positive_survey_weight_sum": 329.47893700010843,
+                "negative_survey_weight_sum": 670.521063003134,
+                "observed_access_rate": 0.32947893699904013,
+                "predicted_access_rate": 0.9728639661281164,
+                "true_positive_count": 285,
+                "false_negative_count": 3,
+                "false_positive_count": 664,
+                "true_negative_count": 48,
+                "true_positive_weight": 327.7881770184022,
+                "false_negative_weight": 1.690759981706285,
+                "false_positive_weight": 645.0757891128687,
+                "true_negative_weight": 25.445273890265383,
+                "true_positive_rate": 0.99486838218825,
+                "false_positive_rate": 0.9620514920496295,
+                "false_negative_rate": 0.00513161781175022,
+                "false_positive_rate_unweighted": 0.9325842696629213,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.9117486544932045,
+                  0.9487770840059639
+                ]
+              },
+              {
+                "group": "Sub-Saharan Africa (excluding high income)",
+                "rows": 9002,
+                "positive_rows": 3331,
+                "negative_rows": 5671,
+                "survey_weight_sum": 9002.000000010241,
+                "positive_survey_weight_sum": 2856.3149900221715,
+                "negative_survey_weight_sum": 6145.6850099880685,
+                "observed_access_rate": 0.3172978215973031,
+                "predicted_access_rate": 0.11399634219251233,
+                "true_positive_count": 1057,
+                "false_negative_count": 2274,
+                "false_positive_count": 627,
+                "true_negative_count": 5044,
+                "true_positive_weight": 631.9565525753884,
+                "false_negative_weight": 2224.3584374467832,
+                "false_positive_weight": 394.2385198427751,
+                "true_negative_weight": 5751.446490145294,
+                "true_positive_rate": 0.22124890104311745,
+                "false_positive_rate": 0.06414883275046673,
+                "false_negative_rate": 0.7787510989568825,
+                "false_positive_rate_unweighted": 0.11056251102098395,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.10266295037403761,
+                  0.11898931391355183
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "accuracy": 0.7644510286225402,
+          "precision": 0.7921790641871626,
+          "recall": 0.8798983883729646,
+          "f1": 0.8337377922462267,
+          "confusion_matrix": [
+            [
+              6220,
+              5543
+            ],
+            [
+              2884,
+              21129
+            ]
+          ],
+          "roc_auc": 0.8321779456088847,
+          "survey_weighted": {
+            "accuracy": 0.7645113692657493,
+            "precision": 0.7936066062250658,
+            "recall": 0.8629460221799926,
+            "f1": 0.826825121369133,
+            "confusion_matrix": [
+              [
+                7238.916004921176,
+                5230.594104632308
+              ],
+              [
+                3194.2471484951852,
+                20112.24274186176
+              ]
+            ],
+            "roc_auc": 0.8350618061166916
+          },
+          "regional_subgroups": {
+            "minimum_group_rows": 100,
+            "excluded_small_group_count": 0,
+            "decision_threshold": 0.5,
+            "groups": [
+              {
+                "group": "East Asia & Pacific (excluding high income)",
+                "rows": 3000,
+                "positive_rows": 2154,
+                "negative_rows": 846,
+                "survey_weight_sum": 2999.9999999968263,
+                "positive_survey_weight_sum": 2226.698638634734,
+                "negative_survey_weight_sum": 773.3013613620925,
+                "observed_access_rate": 0.7422328795456965,
+                "predicted_access_rate": 0.8901829493125729,
+                "true_positive_count": 2017,
+                "false_negative_count": 137,
+                "false_positive_count": 688,
+                "true_negative_count": 158,
+                "true_positive_weight": 2060.671195490334,
+                "false_negative_weight": 166.02744314439977,
+                "false_positive_weight": 609.8776524445595,
+                "true_negative_weight": 163.4237089175329,
+                "true_positive_rate": 0.925437847644171,
+                "false_positive_rate": 0.7886675013352122,
+                "false_negative_rate": 0.07456215235582887,
+                "false_positive_rate_unweighted": 0.8132387706855791,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.7855828135894116,
+                  0.8380629199753746
+                ]
+              },
+              {
+                "group": "Europe & Central Asia (excluding high income)",
+                "rows": 5000,
+                "positive_rows": 3937,
+                "negative_rows": 1063,
+                "survey_weight_sum": 4999.9999999756155,
+                "positive_survey_weight_sum": 3784.969186032862,
+                "negative_survey_weight_sum": 1215.0308139427539,
+                "observed_access_rate": 0.7569938372102643,
+                "predicted_access_rate": 0.8111370764448839,
+                "true_positive_count": 3591,
+                "false_negative_count": 346,
+                "false_positive_count": 719,
+                "true_negative_count": 344,
+                "true_positive_weight": 3347.409319006939,
+                "false_negative_weight": 437.5598670259229,
+                "false_positive_weight": 708.2760631977009,
+                "true_negative_weight": 506.7547507450529,
+                "true_positive_rate": 0.8843953951750548,
+                "false_positive_rate": 0.5829284780847305,
+                "false_negative_rate": 0.11560460482494504,
+                "false_positive_rate_unweighted": 0.676387582314205,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.6476709913231345,
+                  0.703833908396953
+                ]
+              },
+              {
+                "group": "High income",
+                "rows": 11564,
+                "positive_rows": 10907,
+                "negative_rows": 657,
+                "survey_weight_sum": 11563.99999998773,
+                "positive_survey_weight_sum": 10735.88787305931,
+                "negative_survey_weight_sum": 828.1121269284183,
+                "observed_access_rate": 0.9283887818290126,
+                "predicted_access_rate": 1.0,
+                "true_positive_count": 10907,
+                "false_negative_count": 0,
+                "false_positive_count": 657,
+                "true_negative_count": 0,
+                "true_positive_weight": 10735.88787305931,
+                "false_negative_weight": 0.0,
+                "false_positive_weight": 828.1121269284183,
+                "true_negative_weight": 0.0,
+                "true_positive_rate": 1.0,
+                "false_positive_rate": 1.0,
+                "false_negative_rate": 0.0,
+                "false_positive_rate_unweighted": 1.0,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.9941870190354744,
+                  1.0
+                ]
+              },
+              {
+                "group": "Latin America & Caribbean (excluding high income)",
+                "rows": 5183,
+                "positive_rows": 2426,
+                "negative_rows": 2757,
+                "survey_weight_sum": 5182.999999948506,
+                "positive_survey_weight_sum": 2398.0253056074157,
+                "negative_survey_weight_sum": 2784.974694341091,
+                "observed_access_rate": 0.46267129184473094,
+                "predicted_access_rate": 0.6955146811610791,
+                "true_positive_count": 2012,
+                "false_negative_count": 414,
+                "false_positive_count": 1839,
+                "true_negative_count": 918,
+                "true_positive_weight": 1950.807803899091,
+                "false_negative_weight": 447.2175017083248,
+                "false_positive_weight": 1654.0447885229673,
+                "true_negative_weight": 1130.9299058181236,
+                "true_positive_rate": 0.8135059289563896,
+                "false_positive_rate": 0.5939173493690595,
+                "false_negative_rate": 0.18649407104361035,
+                "false_positive_rate_unweighted": 0.6670293797606094,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.6492160881235085,
+                  0.6843778591339371
+                ]
+              },
+              {
+                "group": "Middle East & North Africa (excluding high income)",
+                "rows": 3008,
+                "positive_rows": 1690,
+                "negative_rows": 1318,
+                "survey_weight_sum": 3008.000000000725,
+                "positive_survey_weight_sum": 1626.457003550968,
+                "negative_survey_weight_sum": 1381.5429964497569,
+                "observed_access_rate": 0.5407104400101649,
+                "predicted_access_rate": 0.20630284377137825,
+                "true_positive_count": 672,
+                "false_negative_count": 1018,
+                "false_positive_count": 156,
+                "true_negative_count": 1162,
+                "true_positive_weight": 492.8167777844647,
+                "false_negative_weight": 1133.6402257665034,
+                "false_positive_weight": 127.74217627999067,
+                "true_negative_weight": 1253.8008201697662,
+                "true_positive_rate": 0.30300018795979283,
+                "false_positive_rate": 0.09246340983107891,
+                "false_negative_rate": 0.6969998120402072,
+                "false_positive_rate_unweighted": 0.11836115326251896,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.10202057355908375,
+                  0.13691992623616253
+                ]
+              },
+              {
+                "group": "South Asia",
+                "rows": 2000,
+                "positive_rows": 1041,
+                "negative_rows": 959,
+                "survey_weight_sum": 2000.0000000030382,
+                "positive_survey_weight_sum": 995.0827652196517,
+                "negative_survey_weight_sum": 1004.9172347833866,
+                "observed_access_rate": 0.49754138260907005,
+                "predicted_access_rate": 0.9678532736605129,
+                "true_positive_count": 1034,
+                "false_negative_count": 7,
+                "false_positive_count": 924,
+                "true_negative_count": 35,
+                "true_positive_weight": 986.403896005969,
+                "false_negative_weight": 8.678869213682757,
+                "false_positive_weight": 949.3026513179975,
+                "true_negative_weight": 55.61458346538907,
+                "true_positive_rate": 0.9912782438636982,
+                "false_positive_rate": 0.9446575483627992,
+                "false_negative_rate": 0.008721756136301897,
+                "false_positive_rate_unweighted": 0.9635036496350365,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.9496662701688358,
+                  0.9736425382084682
+                ]
+              },
+              {
+                "group": "Sub-Saharan Africa (excluding high income)",
+                "rows": 6021,
+                "positive_rows": 1858,
+                "negative_rows": 4163,
+                "survey_weight_sum": 6020.999999998092,
+                "positive_survey_weight_sum": 1539.3691182521234,
+                "negative_survey_weight_sum": 4481.6308817459685,
+                "observed_access_rate": 0.2556666863066951,
+                "predicted_access_rate": 0.14806253488734783,
+                "true_positive_count": 896,
+                "false_negative_count": 962,
+                "false_positive_count": 560,
+                "true_negative_count": 3603,
+                "true_positive_weight": 538.2458766157724,
+                "false_negative_weight": 1001.1232416363508,
+                "false_positive_weight": 353.23864594066634,
+                "true_negative_weight": 4128.392235805302,
+                "true_positive_rate": 0.34965354977818686,
+                "false_positive_rate": 0.07881921899892176,
+                "false_negative_rate": 0.650346450221813,
+                "false_positive_rate_unweighted": 0.13451837617103052,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.12448973085633615,
+                  0.14522090486791467
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "accuracy": 0.7302558706247231,
+          "precision": 0.820309670409272,
+          "recall": 0.7584027458038592,
+          "f1": 0.7881424128406447,
+          "confusion_matrix": [
+            [
+              8252,
+              3969
+            ],
+            [
+              5772,
+              18119
+            ]
+          ],
+          "roc_auc": 0.8018330434532794,
+          "survey_weighted": {
+            "accuracy": 0.7312983284624051,
+            "precision": 0.8187861255144463,
+            "recall": 0.7363876363914408,
+            "f1": 0.7754040023653337,
+            "confusion_matrix": [
+              [
+                9658.52457966271,
+                3707.1393467805915
+              ],
+              [
+                5996.215415779428,
+                16750.120657756146
+              ]
+            ],
+            "roc_auc": 0.8086168505504362
+          },
+          "regional_subgroups": {
+            "minimum_group_rows": 100,
+            "excluded_small_group_count": 0,
+            "decision_threshold": 0.5,
+            "groups": [
+              {
+                "group": "East Asia & Pacific (excluding high income)",
+                "rows": 2000,
+                "positive_rows": 1589,
+                "negative_rows": 411,
+                "survey_weight_sum": 1999.999999998949,
+                "positive_survey_weight_sum": 1609.7309369420004,
+                "negative_survey_weight_sum": 390.26906305694837,
+                "observed_access_rate": 0.8048654684714232,
+                "predicted_access_rate": 0.9202691558395831,
+                "true_positive_count": 1491,
+                "false_negative_count": 98,
+                "false_positive_count": 353,
+                "true_negative_count": 58,
+                "true_positive_weight": 1494.8511936693526,
+                "false_negative_weight": 114.8797432726479,
+                "false_positive_weight": 345.68711800884637,
+                "true_negative_weight": 44.58194504810197,
+                "true_positive_rate": 0.9286341955439557,
+                "false_positive_rate": 0.8857661309382431,
+                "false_negative_rate": 0.07136580445604437,
+                "false_positive_rate_unweighted": 0.8588807785888077,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.8218914178210277,
+                  0.8892236207737696
+                ]
+              },
+              {
+                "group": "Europe & Central Asia (excluding high income)",
+                "rows": 5000,
+                "positive_rows": 3139,
+                "negative_rows": 1861,
+                "survey_weight_sum": 4999.999999997246,
+                "positive_survey_weight_sum": 3072.1678332647225,
+                "negative_survey_weight_sum": 1927.832166732523,
+                "observed_access_rate": 0.614433566653283,
+                "predicted_access_rate": 0.9048456722520579,
+                "true_positive_count": 3051,
+                "false_negative_count": 88,
+                "false_positive_count": 1636,
+                "true_negative_count": 225,
+                "true_positive_weight": 2945.168634191995,
+                "false_negative_weight": 126.99919907272731,
+                "false_positive_weight": 1579.0597270658027,
+                "true_negative_weight": 348.77243966672035,
+                "true_positive_rate": 0.9586613733476376,
+                "false_positive_rate": 0.8190856830354409,
+                "false_negative_rate": 0.041338626652362334,
+                "false_positive_rate_unweighted": 0.8790972595378829,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.8634990906232641,
+                  0.8931335943301805
+                ]
+              },
+              {
+                "group": "High income",
+                "rows": 11046,
+                "positive_rows": 10264,
+                "negative_rows": 782,
+                "survey_weight_sum": 11045.999999990418,
+                "positive_survey_weight_sum": 10134.6409886267,
+                "negative_survey_weight_sum": 911.3590113637187,
+                "observed_access_rate": 0.9174942050186032,
+                "predicted_access_rate": 1.0,
+                "true_positive_count": 10264,
+                "false_negative_count": 0,
+                "false_positive_count": 782,
+                "true_negative_count": 0,
+                "true_positive_weight": 10134.6409886267,
+                "false_negative_weight": 0.0,
+                "false_positive_weight": 911.3590113637187,
+                "true_negative_weight": 0.0,
+                "true_positive_rate": 1.0,
+                "false_positive_rate": 1.0,
+                "false_negative_rate": 0.0,
+                "false_positive_rate_unweighted": 1.0,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.9951116618020398,
+                  1.0
+                ]
+              },
+              {
+                "group": "Latin America & Caribbean (excluding high income)",
+                "rows": 1000,
+                "positive_rows": 398,
+                "negative_rows": 602,
+                "survey_weight_sum": 999.9999999996738,
+                "positive_survey_weight_sum": 375.3158005702019,
+                "negative_survey_weight_sum": 624.684199429472,
+                "observed_access_rate": 0.37531580057032427,
+                "predicted_access_rate": 0.37667724617103077,
+                "true_positive_count": 221,
+                "false_negative_count": 177,
+                "false_positive_count": 192,
+                "true_negative_count": 410,
+                "true_positive_weight": 191.24966858641665,
+                "false_negative_weight": 184.06613198378523,
+                "false_positive_weight": 185.42757758449125,
+                "true_negative_weight": 439.25662184498066,
+                "true_positive_rate": 0.5095699895817306,
+                "false_positive_rate": 0.29683410874461597,
+                "false_negative_rate": 0.4904300104182694,
+                "false_positive_rate_unweighted": 0.31893687707641194,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.28295516578102264,
+                  0.35721472218876105
+                ]
+              },
+              {
+                "group": "Middle East & North Africa (excluding high income)",
+                "rows": 2006,
+                "positive_rows": 785,
+                "negative_rows": 1221,
+                "survey_weight_sum": 2005.999999996638,
+                "positive_survey_weight_sum": 680.8072295369155,
+                "negative_survey_weight_sum": 1325.1927704597224,
+                "observed_access_rate": 0.3393854583938467,
+                "predicted_access_rate": 0.2830946982801871,
+                "true_positive_count": 457,
+                "false_negative_count": 328,
+                "false_positive_count": 289,
+                "true_negative_count": 932,
+                "true_positive_weight": 342.1012522628668,
+                "false_negative_weight": 338.70597727404873,
+                "false_positive_weight": 225.78671248623658,
+                "true_negative_weight": 1099.406057973486,
+                "true_positive_rate": 0.5024935656097009,
+                "false_positive_rate": 0.170380277888106,
+                "false_negative_rate": 0.49750643439029907,
+                "false_positive_rate_unweighted": 0.23669123669123668,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.21369876073819352,
+                  0.261335338271571
+                ]
+              },
+              {
+                "group": "South Asia",
+                "rows": 3000,
+                "positive_rows": 2701,
+                "negative_rows": 299,
+                "survey_weight_sum": 3000.0000000082064,
+                "positive_survey_weight_sum": 2659.6608096236487,
+                "negative_survey_weight_sum": 340.33919038455684,
+                "observed_access_rate": 0.8865536032054577,
+                "predicted_access_rate": 0.26524479774828363,
+                "true_positive_count": 1029,
+                "false_negative_count": 1672,
+                "false_positive_count": 47,
+                "true_negative_count": 252,
+                "true_positive_weight": 762.3536652435349,
+                "false_negative_weight": 1897.3071443801143,
+                "false_positive_weight": 33.380728003492685,
+                "true_negative_weight": 306.9584623810642,
+                "true_positive_rate": 0.2866356726711368,
+                "false_positive_rate": 0.09808076456247973,
+                "false_negative_rate": 0.7133643273288633,
+                "false_positive_rate_unweighted": 0.15719063545150502,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.12031526509084847,
+                  0.20276288676359736
+                ]
+              },
+              {
+                "group": "Sub-Saharan Africa (excluding high income)",
+                "rows": 12060,
+                "positive_rows": 5015,
+                "negative_rows": 7045,
+                "survey_weight_sum": 12059.999999987791,
+                "positive_survey_weight_sum": 4214.0124749714405,
+                "negative_survey_weight_sum": 7845.987525016351,
+                "observed_access_rate": 0.34942060323181645,
+                "predicted_access_rate": 0.10830793759906161,
+                "true_positive_count": 1606,
+                "false_negative_count": 3409,
+                "false_positive_count": 670,
+                "true_negative_count": 6375,
+                "true_positive_weight": 879.755255175374,
+                "false_negative_weight": 3334.2572197960653,
+                "false_positive_weight": 426.43847226798687,
+                "true_negative_weight": 7419.549052748365,
+                "true_positive_rate": 0.20876902012050555,
+                "false_positive_rate": 0.05435115349193703,
+                "false_negative_rate": 0.7912309798794942,
+                "false_positive_rate_unweighted": 0.09510290986515259,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.08847166921963537,
+                  0.10217546998351043
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "mean_survey_weighted_roc_auc": 0.8267899801266557,
+      "std_survey_weighted_roc_auc": 0.012867550356216156
+    },
+    "decision_tree": {
+      "folds": [
+        {
+          "accuracy": 0.7619008625395786,
+          "precision": 0.8080741230972865,
+          "recall": 0.8454989816700611,
+          "f1": 0.8263630391942194,
+          "confusion_matrix": [
+            [
+              7156,
+              4930
+            ],
+            [
+              3793,
+              20757
+            ]
+          ],
+          "roc_auc": 0.8334647315420746,
+          "survey_weighted": {
+            "accuracy": 0.7660695290484514,
+            "precision": 0.8110699384166042,
+            "recall": 0.8319513396790974,
+            "f1": 0.8213779466340341,
+            "confusion_matrix": [
+              [
+                8360.887979669174,
+                4590.030542372861
+              ],
+              [
+                3980.246264390237,
+                19704.835525550057
+              ]
+            ],
+            "roc_auc": 0.8382055490385907
+          },
+          "regional_subgroups": {
+            "minimum_group_rows": 100,
+            "excluded_small_group_count": 0,
+            "decision_threshold": 0.5,
+            "groups": [
+              {
+                "group": "East Asia & Pacific (excluding high income)",
+                "rows": 1068,
+                "positive_rows": 564,
+                "negative_rows": 504,
+                "survey_weight_sum": 1067.9999999829993,
+                "positive_survey_weight_sum": 559.5455654222907,
+                "negative_survey_weight_sum": 508.4544345607086,
+                "observed_access_rate": 0.5239190687558031,
+                "predicted_access_rate": 0.9888376367626696,
+                "true_positive_count": 561,
+                "false_negative_count": 3,
+                "false_positive_count": 501,
+                "true_negative_count": 3,
+                "true_positive_weight": 552.4511702738894,
+                "false_negative_weight": 7.0943951484013805,
+                "false_positive_weight": 503.62742577183076,
+                "true_negative_weight": 4.82700878887783,
+                "true_positive_rate": 0.987321148469746,
+                "false_positive_rate": 0.9905065066586581,
+                "false_negative_rate": 0.012678851530254234,
+                "false_positive_rate_unweighted": 0.9940476190476191,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.9826473705719052,
+                  0.9979736310226714
+                ]
+              },
+              {
+                "group": "Europe & Central Asia (excluding high income)",
+                "rows": 4000,
+                "positive_rows": 3016,
+                "negative_rows": 984,
+                "survey_weight_sum": 4000.00000000577,
+                "positive_survey_weight_sum": 2733.389548701998,
+                "negative_survey_weight_sum": 1266.6104513037717,
+                "observed_access_rate": 0.6833473871745138,
+                "predicted_access_rate": 0.7425682650703834,
+                "true_positive_count": 2640,
+                "false_negative_count": 376,
+                "false_positive_count": 631,
+                "true_negative_count": 353,
+                "true_positive_weight": 2259.238978601723,
+                "false_negative_weight": 474.15057010027533,
+                "false_positive_weight": 711.0340816840959,
+                "true_negative_weight": 555.5763696196757,
+                "true_positive_rate": 0.826533846840296,
+                "false_positive_rate": 0.5613676098694754,
+                "false_negative_rate": 0.17346615315970412,
+                "false_positive_rate_unweighted": 0.641260162601626,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.610796139700716,
+                  0.6706255373484353
+                ]
+              },
+              {
+                "group": "High income",
+                "rows": 14047,
+                "positive_rows": 13185,
+                "negative_rows": 862,
+                "survey_weight_sum": 14047.000311981858,
+                "positive_survey_weight_sum": 13098.205226590102,
+                "negative_survey_weight_sum": 948.7950853917561,
+                "observed_access_rate": 0.9324556799089376,
+                "predicted_access_rate": 1.0,
+                "true_positive_count": 13185,
+                "false_negative_count": 0,
+                "false_positive_count": 862,
+                "true_negative_count": 0,
+                "true_positive_weight": 13098.205226590102,
+                "false_negative_weight": 0.0,
+                "false_positive_weight": 948.7950853917561,
+                "true_negative_weight": 0.0,
+                "true_positive_rate": 1.0,
+                "false_positive_rate": 1.0,
+                "false_negative_rate": 0.0,
+                "false_positive_rate_unweighted": 1.0,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.9955633230754203,
+                  0.9999999999999999
+                ]
+              },
+              {
+                "group": "Latin America & Caribbean (excluding high income)",
+                "rows": 5509,
+                "positive_rows": 3505,
+                "negative_rows": 2004,
+                "survey_weight_sum": 5509.000000002528,
+                "positive_survey_weight_sum": 3503.82996870267,
+                "negative_survey_weight_sum": 2005.1700312998591,
+                "observed_access_rate": 0.6360192355601855,
+                "predicted_access_rate": 0.5449501429728585,
+                "true_positive_count": 2345,
+                "false_negative_count": 1160,
+                "false_positive_count": 868,
+                "true_negative_count": 1136,
+                "true_positive_weight": 2285.3821054480477,
+                "false_negative_weight": 1218.4478632546222,
+                "false_positive_weight": 716.7482321908076,
+                "true_negative_weight": 1288.4217991090516,
+                "true_positive_rate": 0.6522525710042473,
+                "false_positive_rate": 0.35745010198769667,
+                "false_negative_rate": 0.3477474289957527,
+                "false_positive_rate_unweighted": 0.43313373253493015,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.4115875037792957,
+                  0.45493582214235845
+                ]
+              },
+              {
+                "group": "Middle East & North Africa (excluding high income)",
+                "rows": 2010,
+                "positive_rows": 661,
+                "negative_rows": 1349,
+                "survey_weight_sum": 2009.9999999956472,
+                "positive_survey_weight_sum": 604.3175535009128,
+                "negative_survey_weight_sum": 1405.6824464947344,
+                "observed_access_rate": 0.3006554992548366,
+                "predicted_access_rate": 0.49723932281976935,
+                "true_positive_count": 504,
+                "false_negative_count": 157,
+                "false_positive_count": 554,
+                "true_negative_count": 795,
+                "true_positive_weight": 451.6683363418353,
+                "false_negative_weight": 152.64921715907752,
+                "false_positive_weight": 547.7827025237366,
+                "true_negative_weight": 857.8997439709976,
+                "true_positive_rate": 0.7474023114590085,
+                "false_positive_rate": 0.3896916432937676,
+                "false_negative_rate": 0.25259768854099146,
+                "false_positive_rate_unweighted": 0.4106745737583395,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.38471191369538715,
+                  0.4371445215663723
+                ]
+              },
+              {
+                "group": "South Asia",
+                "rows": 1000,
+                "positive_rows": 288,
+                "negative_rows": 712,
+                "survey_weight_sum": 1000.0000000032425,
+                "positive_survey_weight_sum": 329.47893700010843,
+                "negative_survey_weight_sum": 670.521063003134,
+                "observed_access_rate": 0.32947893699904013,
+                "predicted_access_rate": 0.9932579381522624,
+                "true_positive_count": 288,
+                "false_negative_count": 0,
+                "false_positive_count": 701,
+                "true_negative_count": 11,
+                "true_positive_weight": 329.47893700010843,
+                "false_negative_weight": 0.0,
+                "false_positive_weight": 663.7790011553745,
+                "true_negative_weight": 6.742061847759606,
+                "true_positive_rate": 1.0,
+                "false_positive_rate": 0.9899450409244966,
+                "false_negative_rate": 0.0,
+                "false_positive_rate_unweighted": 0.9845505617977528,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.9725488189701594,
+                  0.991351764738325
+                ]
+              },
+              {
+                "group": "Sub-Saharan Africa (excluding high income)",
+                "rows": 9002,
+                "positive_rows": 3331,
+                "negative_rows": 5671,
+                "survey_weight_sum": 9002.000000010241,
+                "positive_survey_weight_sum": 2856.3149900221715,
+                "negative_survey_weight_sum": 6145.6850099880685,
+                "observed_access_rate": 0.3172978215973031,
+                "predicted_access_rate": 0.13626691679050926,
+                "true_positive_count": 1234,
+                "false_negative_count": 2097,
+                "false_positive_count": 813,
+                "true_negative_count": 4858,
+                "true_positive_weight": 728.4107712943071,
+                "false_negative_weight": 2127.9042187278646,
+                "false_positive_weight": 498.2640136552527,
+                "true_negative_weight": 5647.420996332816,
+                "true_positive_rate": 0.2550176622112161,
+                "false_positive_rate": 0.0810754233003263,
+                "false_negative_rate": 0.744982337788784,
+                "false_positive_rate_unweighted": 0.14336095926644332,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.1344814761720456,
+                  0.15272328023350107
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "accuracy": 0.7656809033989267,
+          "precision": 0.7949056603773584,
+          "recall": 0.8772331653687586,
+          "f1": 0.8340427216756082,
+          "confusion_matrix": [
+            [
+              6328,
+              5435
+            ],
+            [
+              2948,
+              21065
+            ]
+          ],
+          "roc_auc": 0.8184081878854486,
+          "survey_weighted": {
+            "accuracy": 0.7663674243416335,
+            "precision": 0.7967423128286446,
+            "recall": 0.861025681374481,
+            "f1": 0.8276376370903762,
+            "confusion_matrix": [
+              [
+                7350.074634885562,
+                5119.435474667926
+              ],
+              [
+                3239.003552064897,
+                20067.486338292063
+              ]
+            ],
+            "roc_auc": 0.8234468259032006
+          },
+          "regional_subgroups": {
+            "minimum_group_rows": 100,
+            "excluded_small_group_count": 0,
+            "decision_threshold": 0.5,
+            "groups": [
+              {
+                "group": "East Asia & Pacific (excluding high income)",
+                "rows": 3000,
+                "positive_rows": 2154,
+                "negative_rows": 846,
+                "survey_weight_sum": 2999.9999999968263,
+                "positive_survey_weight_sum": 2226.698638634734,
+                "negative_survey_weight_sum": 773.3013613620925,
+                "observed_access_rate": 0.7422328795456965,
+                "predicted_access_rate": 0.8119984830585438,
+                "true_positive_count": 1895,
+                "false_negative_count": 259,
+                "false_positive_count": 560,
+                "true_negative_count": 286,
+                "true_positive_weight": 1929.9526344731896,
+                "false_negative_weight": 296.74600416154436,
+                "false_positive_weight": 506.04281469986495,
+                "true_negative_weight": 267.25854666222756,
+                "true_positive_rate": 0.8667327499946335,
+                "false_positive_rate": 0.65439276326699,
+                "false_negative_rate": 0.13326725000536652,
+                "false_positive_rate_unweighted": 0.6619385342789598,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.6293938190769367,
+                  0.6930192582754245
+                ]
+              },
+              {
+                "group": "Europe & Central Asia (excluding high income)",
+                "rows": 5000,
+                "positive_rows": 3937,
+                "negative_rows": 1063,
+                "survey_weight_sum": 4999.9999999756155,
+                "positive_survey_weight_sum": 3784.969186032862,
+                "negative_survey_weight_sum": 1215.0308139427539,
+                "observed_access_rate": 0.7569938372102643,
+                "predicted_access_rate": 0.8284184959099877,
+                "true_positive_count": 3544,
+                "false_negative_count": 393,
+                "false_positive_count": 771,
+                "true_negative_count": 292,
+                "true_positive_weight": 3350.3204073622032,
+                "false_negative_weight": 434.648778670659,
+                "false_positive_weight": 791.7720721675353,
+                "true_negative_weight": 423.2587417752186,
+                "true_positive_rate": 0.8851645132872992,
+                "false_positive_rate": 0.651647730314138,
+                "false_negative_rate": 0.11483548671270088,
+                "false_positive_rate_unweighted": 0.7253057384760113,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.6976976818200258,
+                  0.7512912434224328
+                ]
+              },
+              {
+                "group": "High income",
+                "rows": 11564,
+                "positive_rows": 10907,
+                "negative_rows": 657,
+                "survey_weight_sum": 11563.99999998773,
+                "positive_survey_weight_sum": 10735.88787305931,
+                "negative_survey_weight_sum": 828.1121269284183,
+                "observed_access_rate": 0.9283887818290126,
+                "predicted_access_rate": 0.9972233558717829,
+                "true_positive_count": 10894,
+                "false_negative_count": 13,
+                "false_positive_count": 654,
+                "true_negative_count": 3,
+                "true_positive_weight": 10708.74641097021,
+                "false_negative_weight": 27.141462089099072,
+                "false_positive_weight": 823.1444763188503,
+                "true_negative_weight": 4.967650609568052,
+                "true_positive_rate": 0.9974718940426709,
+                "false_positive_rate": 0.9940012343159449,
+                "false_negative_rate": 0.002528105957329155,
+                "false_positive_rate_unweighted": 0.9954337899543378,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.9866617984969365,
+                  0.9984458870313645
+                ]
+              },
+              {
+                "group": "Latin America & Caribbean (excluding high income)",
+                "rows": 5183,
+                "positive_rows": 2426,
+                "negative_rows": 2757,
+                "survey_weight_sum": 5182.999999948506,
+                "positive_survey_weight_sum": 2398.0253056074157,
+                "negative_survey_weight_sum": 2784.974694341091,
+                "observed_access_rate": 0.46267129184473094,
+                "predicted_access_rate": 0.6030821860180594,
+                "true_positive_count": 1865,
+                "false_negative_count": 561,
+                "false_positive_count": 1597,
+                "true_negative_count": 1160,
+                "true_positive_weight": 1793.650806364924,
+                "false_negative_weight": 604.3744992424918,
+                "false_positive_weight": 1332.1241637356234,
+                "true_negative_weight": 1452.8505306054676,
+                "true_positive_rate": 0.7479699243251293,
+                "false_positive_rate": 0.4783254104399668,
+                "false_negative_rate": 0.2520300756748706,
+                "false_positive_rate_unweighted": 0.5792528110264781,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.560727194223925,
+                  0.5975578817277621
+                ]
+              },
+              {
+                "group": "Middle East & North Africa (excluding high income)",
+                "rows": 3008,
+                "positive_rows": 1690,
+                "negative_rows": 1318,
+                "survey_weight_sum": 3008.000000000725,
+                "positive_survey_weight_sum": 1626.457003550968,
+                "negative_survey_weight_sum": 1381.5429964497569,
+                "observed_access_rate": 0.5407104400101649,
+                "predicted_access_rate": 0.36415236100290194,
+                "true_positive_count": 975,
+                "false_negative_count": 715,
+                "false_positive_count": 335,
+                "true_negative_count": 983,
+                "true_positive_weight": 795.0341055459138,
+                "false_negative_weight": 831.4228980050543,
+                "false_positive_weight": 300.33619635107925,
+                "true_negative_weight": 1081.2068000986774,
+                "true_positive_rate": 0.48881347850582757,
+                "false_positive_rate": 0.2173918561513273,
+                "false_negative_rate": 0.5111865214941725,
+                "false_positive_rate_unweighted": 0.2541729893778452,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.2314049567930855,
+                  0.2783698383036537
+                ]
+              },
+              {
+                "group": "South Asia",
+                "rows": 2000,
+                "positive_rows": 1041,
+                "negative_rows": 959,
+                "survey_weight_sum": 2000.0000000030382,
+                "positive_survey_weight_sum": 995.0827652196517,
+                "negative_survey_weight_sum": 1004.9172347833866,
+                "observed_access_rate": 0.49754138260907005,
+                "predicted_access_rate": 0.9918702569330865,
+                "true_positive_count": 1039,
+                "false_negative_count": 2,
+                "false_positive_count": 950,
+                "true_negative_count": 9,
+                "true_positive_weight": 992.8137286563331,
+                "false_negative_weight": 2.269036563318537,
+                "false_positive_weight": 990.9267852128535,
+                "true_negative_weight": 13.990449570533096,
+                "true_positive_rate": 0.9977197509165805,
+                "false_positive_rate": 0.9860780081321336,
+                "false_negative_rate": 0.002280249083419384,
+                "false_positive_rate_unweighted": 0.9906152241918665,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.9822607327826824,
+                  0.9950548900328888
+                ]
+              },
+              {
+                "group": "Sub-Saharan Africa (excluding high income)",
+                "rows": 6021,
+                "positive_rows": 1858,
+                "negative_rows": 4163,
+                "survey_weight_sum": 6020.999999998092,
+                "positive_survey_weight_sum": 1539.3691182521234,
+                "negative_survey_weight_sum": 4481.6308817459685,
+                "observed_access_rate": 0.2556666863066951,
+                "predicted_access_rate": 0.1448359427174537,
+                "true_positive_count": 853,
+                "false_negative_count": 1005,
+                "false_positive_count": 568,
+                "true_negative_count": 3595,
+                "true_positive_weight": 496.96824491939816,
+                "false_negative_weight": 1042.4008733327253,
+                "false_positive_weight": 375.0889661821142,
+                "true_negative_weight": 4106.541915563854,
+                "true_positive_rate": 0.3228389078531605,
+                "false_positive_rate": 0.08369474775575131,
+                "false_negative_rate": 0.6771610921468395,
+                "false_positive_rate_unweighted": 0.13644006725918809,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.12634759164220816,
+                  0.1472028830003509
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "accuracy": 0.7271544085068675,
+          "precision": 0.8211475109809663,
+          "recall": 0.7512033820267047,
+          "f1": 0.7846197564867642,
+          "confusion_matrix": [
+            [
+              8312,
+              3909
+            ],
+            [
+              5944,
+              17947
+            ]
+          ],
+          "roc_auc": 0.7982490103303123,
+          "survey_weighted": {
+            "accuracy": 0.7247434269180038,
+            "precision": 0.8166084595905003,
+            "recall": 0.7260601326660279,
+            "f1": 0.7686768881956801,
+            "confusion_matrix": [
+              [
+                9656.726845630319,
+                3708.937080812995
+              ],
+              [
+                6231.12828631831,
+                16515.207787217216
+              ]
+            ],
+            "roc_auc": 0.804979738512876
+          },
+          "regional_subgroups": {
+            "minimum_group_rows": 100,
+            "excluded_small_group_count": 0,
+            "decision_threshold": 0.5,
+            "groups": [
+              {
+                "group": "East Asia & Pacific (excluding high income)",
+                "rows": 2000,
+                "positive_rows": 1589,
+                "negative_rows": 411,
+                "survey_weight_sum": 1999.999999998949,
+                "positive_survey_weight_sum": 1609.7309369420004,
+                "negative_survey_weight_sum": 390.26906305694837,
+                "observed_access_rate": 0.8048654684714232,
+                "predicted_access_rate": 0.6955575823650897,
+                "true_positive_count": 1094,
+                "false_negative_count": 495,
+                "false_positive_count": 249,
+                "true_negative_count": 162,
+                "true_positive_weight": 1105.7809326760835,
+                "false_negative_weight": 503.9500042659171,
+                "false_positive_weight": 285.334232053365,
+                "true_negative_weight": 104.93483100358334,
+                "true_positive_rate": 0.6869352556376479,
+                "false_positive_rate": 0.7311218312268036,
+                "false_negative_rate": 0.3130647443623522,
+                "false_positive_rate_unweighted": 0.6058394160583942,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.5578248202051018,
+                  0.651893852194042
+                ]
+              },
+              {
+                "group": "Europe & Central Asia (excluding high income)",
+                "rows": 5000,
+                "positive_rows": 3139,
+                "negative_rows": 1861,
+                "survey_weight_sum": 4999.999999997246,
+                "positive_survey_weight_sum": 3072.1678332647225,
+                "negative_survey_weight_sum": 1927.832166732523,
+                "observed_access_rate": 0.614433566653283,
+                "predicted_access_rate": 0.8660133147048857,
+                "true_positive_count": 2965,
+                "false_negative_count": 174,
+                "false_positive_count": 1511,
+                "true_negative_count": 350,
+                "true_positive_weight": 2872.058517653212,
+                "false_negative_weight": 200.10931561151048,
+                "false_positive_weight": 1458.0080558688314,
+                "true_negative_weight": 469.82411086369154,
+                "true_positive_rate": 0.9348638074245903,
+                "false_positive_rate": 0.7562940804852348,
+                "false_negative_rate": 0.06513619257540981,
+                "false_positive_rate_unweighted": 0.8119290703922623,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.7935392336465505,
+                  0.8290337977006847
+                ]
+              },
+              {
+                "group": "High income",
+                "rows": 11046,
+                "positive_rows": 10264,
+                "negative_rows": 782,
+                "survey_weight_sum": 11045.999999990418,
+                "positive_survey_weight_sum": 10134.6409886267,
+                "negative_survey_weight_sum": 911.3590113637187,
+                "observed_access_rate": 0.9174942050186032,
+                "predicted_access_rate": 0.9958422820495769,
+                "true_positive_count": 10253,
+                "false_negative_count": 11,
+                "false_positive_count": 763,
+                "true_negative_count": 19,
+                "true_positive_weight": 10116.38542671162,
+                "false_negative_weight": 18.25556191507901,
+                "false_positive_weight": 883.6884207984641,
+                "true_negative_weight": 27.670590565254596,
+                "true_positive_rate": 0.9981986967337505,
+                "false_positive_rate": 0.9696381006604088,
+                "false_negative_rate": 0.001801303266249468,
+                "false_positive_rate_unweighted": 0.9757033248081841,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.9623646559107522,
+                  0.9843911962385028
+                ]
+              },
+              {
+                "group": "Latin America & Caribbean (excluding high income)",
+                "rows": 1000,
+                "positive_rows": 398,
+                "negative_rows": 602,
+                "survey_weight_sum": 999.9999999996738,
+                "positive_survey_weight_sum": 375.3158005702019,
+                "negative_survey_weight_sum": 624.684199429472,
+                "observed_access_rate": 0.37531580057032427,
+                "predicted_access_rate": 0.40838564355796114,
+                "true_positive_count": 246,
+                "false_negative_count": 152,
+                "false_positive_count": 212,
+                "true_negative_count": 390,
+                "true_positive_weight": 218.22290880070807,
+                "false_negative_weight": 157.09289176949383,
+                "false_positive_weight": 190.1627347571199,
+                "true_negative_weight": 434.52146467235195,
+                "true_positive_rate": 0.5814381075061881,
+                "false_positive_rate": 0.30441419029134514,
+                "false_negative_rate": 0.41856189249381204,
+                "false_positive_rate_unweighted": 0.3521594684385382,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.3150513010757644,
+                  0.3911424606610314
+                ]
+              },
+              {
+                "group": "Middle East & North Africa (excluding high income)",
+                "rows": 2006,
+                "positive_rows": 785,
+                "negative_rows": 1221,
+                "survey_weight_sum": 2005.999999996638,
+                "positive_survey_weight_sum": 680.8072295369155,
+                "negative_survey_weight_sum": 1325.1927704597224,
+                "observed_access_rate": 0.3393854583938467,
+                "predicted_access_rate": 0.32367306371962623,
+                "true_positive_count": 462,
+                "false_negative_count": 323,
+                "false_positive_count": 301,
+                "true_negative_count": 920,
+                "true_positive_weight": 376.83559216968956,
+                "false_negative_weight": 303.971637367226,
+                "false_positive_weight": 272.45257365079243,
+                "true_negative_weight": 1052.7401968089302,
+                "true_positive_rate": 0.5535129120559028,
+                "false_positive_rate": 0.20559467250660896,
+                "false_negative_rate": 0.4464870879440972,
+                "false_positive_rate_unweighted": 0.24651924651924653,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.22316490499237435,
+                  0.27146356668265564
+                ]
+              },
+              {
+                "group": "South Asia",
+                "rows": 3000,
+                "positive_rows": 2701,
+                "negative_rows": 299,
+                "survey_weight_sum": 3000.0000000082064,
+                "positive_survey_weight_sum": 2659.6608096236487,
+                "negative_survey_weight_sum": 340.33919038455684,
+                "observed_access_rate": 0.8865536032054577,
+                "predicted_access_rate": 0.2851103746065162,
+                "true_positive_count": 1116,
+                "false_negative_count": 1585,
+                "false_positive_count": 67,
+                "true_negative_count": 232,
+                "true_positive_weight": 802.0451359545905,
+                "false_negative_weight": 1857.6156736690587,
+                "false_positive_weight": 53.28598786729806,
+                "true_negative_weight": 287.0532025172588,
+                "true_positive_rate": 0.30155918117546826,
+                "false_positive_rate": 0.15656729924957816,
+                "false_negative_rate": 0.6984408188245319,
+                "false_positive_rate_unweighted": 0.22408026755852842,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.18048755404364905,
+                  0.27467290964407565
+                ]
+              },
+              {
+                "group": "Sub-Saharan Africa (excluding high income)",
+                "rows": 12060,
+                "positive_rows": 5015,
+                "negative_rows": 7045,
+                "survey_weight_sum": 12059.999999987791,
+                "positive_survey_weight_sum": 4214.0124749714405,
+                "negative_survey_weight_sum": 7845.987525016351,
+                "observed_access_rate": 0.34942060323181645,
+                "predicted_access_rate": 0.13183120639056192,
+                "true_positive_count": 1811,
+                "false_negative_count": 3204,
+                "false_positive_count": 806,
+                "true_negative_count": 6239,
+                "true_positive_weight": 1023.8792732514594,
+                "false_negative_weight": 3190.13320171998,
+                "false_positive_weight": 566.0050758171079,
+                "true_negative_weight": 7279.982449199244,
+                "true_positive_rate": 0.24297015714420694,
+                "false_positive_rate": 0.0721394310164836,
+                "false_negative_rate": 0.7570298428557928,
+                "false_positive_rate_unweighted": 0.11440738112136267,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.10718378959756716,
+                  0.12205125111946899
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "mean_survey_weighted_roc_auc": 0.8222107044848891,
+      "std_survey_weighted_roc_auc": 0.013592513095899034
+    },
+    "random_forest": {
+      "folds": [
+        {
+          "accuracy": 0.7648214870619063,
+          "precision": 0.8164521766761995,
+          "recall": 0.8372708757637475,
+          "f1": 0.8267304830470981,
+          "confusion_matrix": [
+            [
+              7465,
+              4621
+            ],
+            [
+              3995,
+              20555
+            ]
+          ],
+          "roc_auc": 0.8379208173062502,
+          "survey_weighted": {
+            "accuracy": 0.7694081789117284,
+            "precision": 0.8183593721072688,
+            "recall": 0.8268455959576835,
+            "f1": 0.8225805973993098,
+            "confusion_matrix": [
+              [
+                8604.132714741942,
+                4346.785807300087
+              ],
+              [
+                4101.176222030395,
+                19583.905567909893
+              ]
+            ],
+            "roc_auc": 0.8430403253404131
+          },
+          "regional_subgroups": {
+            "minimum_group_rows": 100,
+            "excluded_small_group_count": 0,
+            "decision_threshold": 0.5,
+            "groups": [
+              {
+                "group": "East Asia & Pacific (excluding high income)",
+                "rows": 1068,
+                "positive_rows": 564,
+                "negative_rows": 504,
+                "survey_weight_sum": 1067.9999999829993,
+                "positive_survey_weight_sum": 559.5455654222907,
+                "negative_survey_weight_sum": 508.4544345607086,
+                "observed_access_rate": 0.5239190687558031,
+                "predicted_access_rate": 0.9939236683681815,
+                "true_positive_count": 563,
+                "false_negative_count": 1,
+                "false_positive_count": 502,
+                "true_negative_count": 2,
+                "true_positive_weight": 556.7872746857892,
+                "false_negative_weight": 2.75829073650161,
+                "false_positive_weight": 504.72320311453115,
+                "true_negative_weight": 3.7312314461774303,
+                "true_positive_rate": 0.9950704805703896,
+                "false_positive_rate": 0.9926616208010829,
+                "false_negative_rate": 0.004929519429610563,
+                "false_positive_rate_unweighted": 0.996031746031746,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.9856481523079429,
+                  0.9989110862408289
+                ]
+              },
+              {
+                "group": "Europe & Central Asia (excluding high income)",
+                "rows": 4000,
+                "positive_rows": 3016,
+                "negative_rows": 984,
+                "survey_weight_sum": 4000.00000000577,
+                "positive_survey_weight_sum": 2733.389548701998,
+                "negative_survey_weight_sum": 1266.6104513037717,
+                "observed_access_rate": 0.6833473871745138,
+                "predicted_access_rate": 0.7894237271498987,
+                "true_positive_count": 2778,
+                "false_negative_count": 238,
+                "false_positive_count": 701,
+                "true_negative_count": 283,
+                "true_positive_weight": 2379.751621170289,
+                "false_negative_weight": 353.63792753170895,
+                "false_positive_weight": 777.9432874338604,
+                "true_negative_weight": 488.6671638699112,
+                "true_positive_rate": 0.8706229312614293,
+                "false_positive_rate": 0.6141930114607005,
+                "false_negative_rate": 0.12937706873857063,
+                "false_positive_rate_unweighted": 0.7123983739837398,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.6833335333051155,
+                  0.7398112904594359
+                ]
+              },
+              {
+                "group": "High income",
+                "rows": 14047,
+                "positive_rows": 13185,
+                "negative_rows": 862,
+                "survey_weight_sum": 14047.000311981858,
+                "positive_survey_weight_sum": 13098.205226590102,
+                "negative_survey_weight_sum": 948.7950853917561,
+                "observed_access_rate": 0.9324556799089376,
+                "predicted_access_rate": 1.0,
+                "true_positive_count": 13185,
+                "false_negative_count": 0,
+                "false_positive_count": 862,
+                "true_negative_count": 0,
+                "true_positive_weight": 13098.205226590102,
+                "false_negative_weight": 0.0,
+                "false_positive_weight": 948.7950853917561,
+                "true_negative_weight": 0.0,
+                "true_positive_rate": 1.0,
+                "false_positive_rate": 1.0,
+                "false_negative_rate": 0.0,
+                "false_positive_rate_unweighted": 1.0,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.9955633230754203,
+                  0.9999999999999999
+                ]
+              },
+              {
+                "group": "Latin America & Caribbean (excluding high income)",
+                "rows": 5509,
+                "positive_rows": 3505,
+                "negative_rows": 2004,
+                "survey_weight_sum": 5509.000000002528,
+                "positive_survey_weight_sum": 3503.82996870267,
+                "negative_survey_weight_sum": 2005.1700312998591,
+                "observed_access_rate": 0.6360192355601855,
+                "predicted_access_rate": 0.45909040565015485,
+                "true_positive_count": 2003,
+                "false_negative_count": 1502,
+                "false_positive_count": 601,
+                "true_negative_count": 1403,
+                "true_positive_weight": 2027.9216828989722,
+                "false_negative_weight": 1475.9082858036977,
+                "false_positive_weight": 501.20736182889175,
+                "true_negative_weight": 1503.9626694709673,
+                "true_positive_rate": 0.5787728574197427,
+                "false_positive_rate": 0.24995753677007737,
+                "false_negative_rate": 0.4212271425802572,
+                "false_positive_rate_unweighted": 0.2999001996007984,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.2802368873640785,
+                  0.32032918498355845
+                ]
+              },
+              {
+                "group": "Middle East & North Africa (excluding high income)",
+                "rows": 2010,
+                "positive_rows": 661,
+                "negative_rows": 1349,
+                "survey_weight_sum": 2009.9999999956472,
+                "positive_survey_weight_sum": 604.3175535009128,
+                "negative_survey_weight_sum": 1405.6824464947344,
+                "observed_access_rate": 0.3006554992548366,
+                "predicted_access_rate": 0.42954884099829815,
+                "true_positive_count": 478,
+                "false_negative_count": 183,
+                "false_positive_count": 476,
+                "true_negative_count": 873,
+                "true_positive_weight": 417.1391681467094,
+                "false_negative_weight": 187.17838535420344,
+                "false_positive_weight": 446.2540022580002,
+                "true_negative_weight": 959.4284442367342,
+                "true_positive_rate": 0.6902648545125858,
+                "false_positive_rate": 0.31746430594676406,
+                "false_negative_rate": 0.3097351454874142,
+                "false_positive_rate_unweighted": 0.35285396590066714,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.3278045621281423,
+                  0.3787390262491129
+                ]
+              },
+              {
+                "group": "South Asia",
+                "rows": 1000,
+                "positive_rows": 288,
+                "negative_rows": 712,
+                "survey_weight_sum": 1000.0000000032425,
+                "positive_survey_weight_sum": 329.47893700010843,
+                "negative_survey_weight_sum": 670.521063003134,
+                "observed_access_rate": 0.32947893699904013,
+                "predicted_access_rate": 0.9638911214474496,
+                "true_positive_count": 285,
+                "false_negative_count": 3,
+                "false_positive_count": 663,
+                "true_negative_count": 49,
+                "true_positive_weight": 326.6492081665898,
+                "false_negative_weight": 2.829728833518639,
+                "false_positive_weight": 637.2419132839852,
+                "true_negative_weight": 33.279149719148926,
+                "true_positive_rate": 0.9914115030864091,
+                "false_positive_rate": 0.9503682262118689,
+                "false_negative_rate": 0.008588496913590891,
+                "false_positive_rate_unweighted": 0.9311797752808989,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.91017764246016,
+                  0.9475541813036219
+                ]
+              },
+              {
+                "group": "Sub-Saharan Africa (excluding high income)",
+                "rows": 9002,
+                "positive_rows": 3331,
+                "negative_rows": 5671,
+                "survey_weight_sum": 9002.000000010241,
+                "positive_survey_weight_sum": 2856.3149900221715,
+                "negative_survey_weight_sum": 6145.6850099880685,
+                "observed_access_rate": 0.3172978215973031,
+                "predicted_access_rate": 0.14530908023094527,
+                "true_positive_count": 1263,
+                "false_negative_count": 2068,
+                "false_positive_count": 816,
+                "true_negative_count": 4855,
+                "true_positive_weight": 777.4513862514,
+                "false_negative_weight": 2078.863603770772,
+                "false_positive_weight": 530.6209539890576,
+                "true_negative_weight": 5615.0640559990115,
+                "true_positive_rate": 0.27218685227897965,
+                "false_positive_rate": 0.08634040845352206,
+                "false_negative_rate": 0.7278131477210206,
+                "false_positive_rate_unweighted": 0.14388996649620878,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.13499615369562862,
+                  0.15326590096988502
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "accuracy": 0.7640597048300537,
+          "precision": 0.7895284843076008,
+          "recall": 0.8841877316453588,
+          "f1": 0.8341813181416364,
+          "confusion_matrix": [
+            [
+              6103,
+              5660
+            ],
+            [
+              2781,
+              21232
+            ]
+          ],
+          "roc_auc": 0.8257100698582679,
+          "survey_weighted": {
+            "accuracy": 0.7642898549841092,
+            "precision": 0.7908960133786109,
+            "recall": 0.8675498944747576,
+            "f1": 0.8274514709198288,
+            "confusion_matrix": [
+              [
+                7123.691006886819,
+                5345.819102666671
+              ],
+              [
+                3086.9470454007715,
+                20219.542844956195
+              ]
+            ],
+            "roc_auc": 0.8311601620303103
+          },
+          "regional_subgroups": {
+            "minimum_group_rows": 100,
+            "excluded_small_group_count": 0,
+            "decision_threshold": 0.5,
+            "groups": [
+              {
+                "group": "East Asia & Pacific (excluding high income)",
+                "rows": 3000,
+                "positive_rows": 2154,
+                "negative_rows": 846,
+                "survey_weight_sum": 2999.9999999968263,
+                "positive_survey_weight_sum": 2226.698638634734,
+                "negative_survey_weight_sum": 773.3013613620925,
+                "observed_access_rate": 0.7422328795456965,
+                "predicted_access_rate": 0.8870372997311495,
+                "true_positive_count": 1979,
+                "false_negative_count": 175,
+                "false_positive_count": 718,
+                "true_negative_count": 128,
+                "true_positive_weight": 2020.7802950345483,
+                "false_negative_weight": 205.91834360018552,
+                "false_positive_weight": 640.3316041560848,
+                "true_negative_weight": 132.9697572060077,
+                "true_positive_rate": 0.9075230298221041,
+                "false_positive_rate": 0.8280492394688213,
+                "false_negative_rate": 0.09247697017789583,
+                "false_positive_rate_unweighted": 0.8486997635933806,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.8229798903529066,
+                  0.8712672470116669
+                ]
+              },
+              {
+                "group": "Europe & Central Asia (excluding high income)",
+                "rows": 5000,
+                "positive_rows": 3937,
+                "negative_rows": 1063,
+                "survey_weight_sum": 4999.9999999756155,
+                "positive_survey_weight_sum": 3784.969186032862,
+                "negative_survey_weight_sum": 1215.0308139427539,
+                "observed_access_rate": 0.7569938372102643,
+                "predicted_access_rate": 0.8166596959728601,
+                "true_positive_count": 3510,
+                "false_negative_count": 427,
+                "false_positive_count": 744,
+                "true_negative_count": 319,
+                "true_positive_weight": 3324.40205810717,
+                "false_negative_weight": 460.56712792569186,
+                "false_positive_weight": 758.8964217372163,
+                "true_negative_weight": 456.13439220553744,
+                "true_positive_rate": 0.8783168091235041,
+                "false_positive_rate": 0.624590268023418,
+                "false_negative_rate": 0.12168319087649584,
+                "false_positive_rate_unweighted": 0.6999059266227657,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.6716758046107528,
+                  0.7266964150720131
+                ]
+              },
+              {
+                "group": "High income",
+                "rows": 11564,
+                "positive_rows": 10907,
+                "negative_rows": 657,
+                "survey_weight_sum": 11563.99999998773,
+                "positive_survey_weight_sum": 10735.88787305931,
+                "negative_survey_weight_sum": 828.1121269284183,
+                "observed_access_rate": 0.9283887818290126,
+                "predicted_access_rate": 0.9993037218338152,
+                "true_positive_count": 10903,
+                "false_negative_count": 4,
+                "false_positive_count": 656,
+                "true_negative_count": 1,
+                "true_positive_weight": 10730.00343273376,
+                "false_negative_weight": 5.884440325549622,
+                "false_positive_weight": 825.9448065402165,
+                "true_negative_weight": 2.16732038820187,
+                "true_positive_rate": 0.9994518906684638,
+                "false_positive_rate": 0.9973828177154697,
+                "false_negative_rate": 0.0005481093315361522,
+                "false_positive_rate_unweighted": 0.9984779299847792,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.9914293078120773,
+                  0.9997312667210061
+                ]
+              },
+              {
+                "group": "Latin America & Caribbean (excluding high income)",
+                "rows": 5183,
+                "positive_rows": 2426,
+                "negative_rows": 2757,
+                "survey_weight_sum": 5182.999999948506,
+                "positive_survey_weight_sum": 2398.0253056074157,
+                "negative_survey_weight_sum": 2784.974694341091,
+                "observed_access_rate": 0.46267129184473094,
+                "predicted_access_rate": 0.6672167818968033,
+                "true_positive_count": 1983,
+                "false_negative_count": 443,
+                "false_positive_count": 1739,
+                "true_negative_count": 1018,
+                "true_positive_weight": 1915.6351499689085,
+                "false_negative_weight": 482.39015563850705,
+                "false_positive_weight": 1542.5494305678658,
+                "true_negative_weight": 1242.4252637732247,
+                "true_positive_rate": 0.7988385883541298,
+                "false_positive_rate": 0.5538827457578835,
+                "false_negative_rate": 0.2011614116458702,
+                "false_positive_rate_unweighted": 0.6307580703663402,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.6125734819472899,
+                  0.6485787829524043
+                ]
+              },
+              {
+                "group": "Middle East & North Africa (excluding high income)",
+                "rows": 3008,
+                "positive_rows": 1690,
+                "negative_rows": 1318,
+                "survey_weight_sum": 3008.000000000725,
+                "positive_survey_weight_sum": 1626.457003550968,
+                "negative_survey_weight_sum": 1381.5429964497569,
+                "observed_access_rate": 0.5407104400101649,
+                "predicted_access_rate": 0.2703382037606219,
+                "true_positive_count": 850,
+                "false_negative_count": 840,
+                "false_positive_count": 197,
+                "true_negative_count": 1121,
+                "true_positive_weight": 648.7282727301416,
+                "false_negative_weight": 977.7287308208265,
+                "false_positive_weight": 164.44904418200503,
+                "true_negative_weight": 1217.0939522677518,
+                "true_positive_rate": 0.39885977392196864,
+                "false_positive_rate": 0.11903288178840665,
+                "false_negative_rate": 0.6011402260780314,
+                "false_positive_rate_unweighted": 0.14946889226100152,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.13123947968388178,
+                  0.16973569110220932
+                ]
+              },
+              {
+                "group": "South Asia",
+                "rows": 2000,
+                "positive_rows": 1041,
+                "negative_rows": 959,
+                "survey_weight_sum": 2000.0000000030382,
+                "positive_survey_weight_sum": 995.0827652196517,
+                "negative_survey_weight_sum": 1004.9172347833866,
+                "observed_access_rate": 0.49754138260907005,
+                "predicted_access_rate": 0.9674217017690345,
+                "true_positive_count": 1024,
+                "false_negative_count": 17,
+                "false_positive_count": 931,
+                "true_negative_count": 28,
+                "true_positive_weight": 968.8864767115315,
+                "false_negative_weight": 26.19628850812019,
+                "false_positive_weight": 965.9569268294767,
+                "true_negative_weight": 38.96030795390979,
+                "true_positive_rate": 0.9736742616556747,
+                "false_positive_rate": 0.9612303316080475,
+                "false_negative_rate": 0.026325738344325254,
+                "false_positive_rate_unweighted": 0.9708029197080292,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.9581257069925382,
+                  0.979723397579684
+                ]
+              },
+              {
+                "group": "Sub-Saharan Africa (excluding high income)",
+                "rows": 6021,
+                "positive_rows": 1858,
+                "negative_rows": 4163,
+                "survey_weight_sum": 6020.999999998092,
+                "positive_survey_weight_sum": 1539.3691182521234,
+                "negative_survey_weight_sum": 4481.6308817459685,
+                "observed_access_rate": 0.2556666863066951,
+                "predicted_access_rate": 0.1758508600439064,
+                "true_positive_count": 983,
+                "false_negative_count": 875,
+                "false_positive_count": 675,
+                "true_negative_count": 3488,
+                "true_positive_weight": 611.1071596702384,
+                "false_negative_weight": 928.2619585818849,
+                "false_positive_weight": 447.69086865378637,
+                "true_negative_weight": 4033.940013092182,
+                "true_positive_rate": 0.39698546139740676,
+                "false_positive_rate": 0.09989463221464001,
+                "false_negative_rate": 0.6030145386025931,
+                "false_positive_rate_unweighted": 0.1621426855632957,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.15125858369336978,
+                  0.17364973648156198
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "accuracy": 0.7292312804607887,
+          "precision": 0.8227303910359022,
+          "recall": 0.752961366204847,
+          "f1": 0.7863012501092753,
+          "confusion_matrix": [
+            [
+              8345,
+              3876
+            ],
+            [
+              5902,
+              17989
+            ]
+          ],
+          "roc_auc": 0.8045185620612663,
+          "survey_weighted": {
+            "accuracy": 0.7272929379022619,
+            "precision": 0.8207660904585926,
+            "recall": 0.7254763888645687,
+            "f1": 0.7701850484266027,
+            "confusion_matrix": [
+              [
+                9762.072818982662,
+                3603.591107460661
+              ],
+              [
+                6244.406319007177,
+                16501.92975452838
+              ]
+            ],
+            "roc_auc": 0.8113932595089391
+          },
+          "regional_subgroups": {
+            "minimum_group_rows": 100,
+            "excluded_small_group_count": 0,
+            "decision_threshold": 0.5,
+            "groups": [
+              {
+                "group": "East Asia & Pacific (excluding high income)",
+                "rows": 2000,
+                "positive_rows": 1589,
+                "negative_rows": 411,
+                "survey_weight_sum": 1999.999999998949,
+                "positive_survey_weight_sum": 1609.7309369420004,
+                "negative_survey_weight_sum": 390.26906305694837,
+                "observed_access_rate": 0.8048654684714232,
+                "predicted_access_rate": 0.7254456481684934,
+                "true_positive_count": 1154,
+                "false_negative_count": 435,
+                "false_positive_count": 245,
+                "true_negative_count": 166,
+                "true_positive_weight": 1176.5349288598218,
+                "false_negative_weight": 433.19600808217865,
+                "false_positive_weight": 274.35636747640257,
+                "true_negative_weight": 115.91269558054574,
+                "true_positive_rate": 0.7308891826946438,
+                "false_positive_rate": 0.7029928668375343,
+                "false_negative_rate": 0.26911081730535624,
+                "false_positive_rate_unweighted": 0.5961070559610706,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.5479912893376881,
+                  0.6424429074385458
+                ]
+              },
+              {
+                "group": "Europe & Central Asia (excluding high income)",
+                "rows": 5000,
+                "positive_rows": 3139,
+                "negative_rows": 1861,
+                "survey_weight_sum": 4999.999999997246,
+                "positive_survey_weight_sum": 3072.1678332647225,
+                "negative_survey_weight_sum": 1927.832166732523,
+                "observed_access_rate": 0.614433566653283,
+                "predicted_access_rate": 0.8749443254511937,
+                "true_positive_count": 2997,
+                "false_negative_count": 142,
+                "false_positive_count": 1540,
+                "true_negative_count": 321,
+                "true_positive_weight": 2899.915325733369,
+                "false_negative_weight": 172.25250753135364,
+                "false_positive_weight": 1474.8063015201903,
+                "true_negative_weight": 453.02586521233275,
+                "true_positive_rate": 0.9439312834194008,
+                "false_positive_rate": 0.765007622017136,
+                "false_negative_rate": 0.05606871658059932,
+                "false_positive_rate_unweighted": 0.8275120902740463,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.8096769518152428,
+                  0.8439979191686332
+                ]
+              },
+              {
+                "group": "High income",
+                "rows": 11046,
+                "positive_rows": 10264,
+                "negative_rows": 782,
+                "survey_weight_sum": 11045.999999990418,
+                "positive_survey_weight_sum": 10134.6409886267,
+                "negative_survey_weight_sum": 911.3590113637187,
+                "observed_access_rate": 0.9174942050186032,
+                "predicted_access_rate": 1.0,
+                "true_positive_count": 10264,
+                "false_negative_count": 0,
+                "false_positive_count": 782,
+                "true_negative_count": 0,
+                "true_positive_weight": 10134.6409886267,
+                "false_negative_weight": 0.0,
+                "false_positive_weight": 911.3590113637187,
+                "true_negative_weight": 0.0,
+                "true_positive_rate": 1.0,
+                "false_positive_rate": 1.0,
+                "false_negative_rate": 0.0,
+                "false_positive_rate_unweighted": 1.0,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.9951116618020398,
+                  1.0
+                ]
+              },
+              {
+                "group": "Latin America & Caribbean (excluding high income)",
+                "rows": 1000,
+                "positive_rows": 398,
+                "negative_rows": 602,
+                "survey_weight_sum": 999.9999999996738,
+                "positive_survey_weight_sum": 375.3158005702019,
+                "negative_survey_weight_sum": 624.684199429472,
+                "observed_access_rate": 0.37531580057032427,
+                "predicted_access_rate": 0.3458841036029858,
+                "true_positive_count": 225,
+                "false_negative_count": 173,
+                "false_positive_count": 164,
+                "true_negative_count": 438,
+                "true_positive_weight": 199.4724164329355,
+                "false_negative_weight": 175.84338413726636,
+                "false_positive_weight": 146.41168716993747,
+                "true_negative_weight": 478.27251225953444,
+                "true_positive_rate": 0.5314788669432122,
+                "false_positive_rate": 0.2343771257599539,
+                "false_negative_rate": 0.4685211330567877,
+                "false_positive_rate_unweighted": 0.2724252491694352,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.23838766562816396,
+                  0.3093487990678027
+                ]
+              },
+              {
+                "group": "Middle East & North Africa (excluding high income)",
+                "rows": 2006,
+                "positive_rows": 785,
+                "negative_rows": 1221,
+                "survey_weight_sum": 2005.999999996638,
+                "positive_survey_weight_sum": 680.8072295369155,
+                "negative_survey_weight_sum": 1325.1927704597224,
+                "observed_access_rate": 0.3393854583938467,
+                "predicted_access_rate": 0.32355363976999657,
+                "true_positive_count": 493,
+                "false_negative_count": 292,
+                "false_positive_count": 305,
+                "true_negative_count": 916,
+                "true_positive_weight": 394.0728103489157,
+                "false_negative_weight": 286.73441918799983,
+                "false_positive_weight": 254.97579102860962,
+                "true_negative_weight": 1070.216979431113,
+                "true_positive_rate": 0.5788317063215731,
+                "false_positive_rate": 0.1924065665858983,
+                "false_negative_rate": 0.4211682936784269,
+                "false_positive_rate_unweighted": 0.2497952497952498,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.2263240567670361,
+                  0.27483587246308233
+                ]
+              },
+              {
+                "group": "South Asia",
+                "rows": 3000,
+                "positive_rows": 2701,
+                "negative_rows": 299,
+                "survey_weight_sum": 3000.0000000082064,
+                "positive_survey_weight_sum": 2659.6608096236487,
+                "negative_survey_weight_sum": 340.33919038455684,
+                "observed_access_rate": 0.8865536032054577,
+                "predicted_access_rate": 0.2510264952704243,
+                "true_positive_count": 1045,
+                "false_negative_count": 1656,
+                "false_positive_count": 53,
+                "true_negative_count": 246,
+                "true_positive_weight": 716.031620735849,
+                "false_negative_weight": 1943.6291888878,
+                "false_positive_weight": 37.047865077483934,
+                "true_negative_weight": 303.29132530707295,
+                "true_positive_rate": 0.26921914935354857,
+                "false_positive_rate": 0.1088557125484806,
+                "false_negative_rate": 0.7307808506464515,
+                "false_positive_rate_unweighted": 0.17725752508361203,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.13814650273018395,
+                  0.22455634267424554
+                ]
+              },
+              {
+                "group": "Sub-Saharan Africa (excluding high income)",
+                "rows": 12060,
+                "positive_rows": 5015,
+                "negative_rows": 7045,
+                "survey_weight_sum": 12059.999999987791,
+                "positive_survey_weight_sum": 4214.0124749714405,
+                "negative_survey_weight_sum": 7845.987525016351,
+                "observed_access_rate": 0.34942060323181645,
+                "predicted_access_rate": 0.1232086026216188,
+                "true_positive_count": 1811,
+                "false_negative_count": 3204,
+                "false_positive_count": 787,
+                "true_negative_count": 6258,
+                "true_positive_weight": 981.2616637909148,
+                "false_negative_weight": 3232.750811180525,
+                "false_positive_weight": 504.63408382430345,
+                "true_negative_weight": 7341.353441192048,
+                "true_positive_rate": 0.2328568483408595,
+                "false_positive_rate": 0.06431747211110328,
+                "false_negative_rate": 0.7671431516591404,
+                "false_positive_rate_unweighted": 0.11171043293115684,
+                "false_positive_rate_unweighted_wilson_95": [
+                  0.10456517170435238,
+                  0.11927891218353733
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "mean_survey_weighted_roc_auc": 0.8285312489598874,
+      "std_survey_weighted_roc_auc": 0.013052907259413916
+    }
+  },
+  "selected_model": "random_forest",
+  "selection_metric": "mean survey-weighted ROC-AUC across grouped CV folds",
+  "test_metrics": {
+    "accuracy": 0.7823483101838835,
+    "precision": 0.8146966130769537,
+    "recall": 0.8683561527340761,
+    "f1": 0.8406709889883709,
+    "confusion_matrix": [
+      [
+        7403,
+        4645
+      ],
+      [
+        3096,
+        20422
+      ]
+    ],
+    "roc_auc": 0.8381989023806692,
+    "survey_weighted": {
+      "accuracy": 0.7781132902958374,
+      "precision": 0.8118203675639459,
+      "recall": 0.8461099974913001,
+      "f1": 0.8286105902162277,
+      "confusion_matrix": [
+        [
+          8597.696390216772,
+          4421.966905325745
+        ],
+        [
+          3469.6558120077198,
+          19076.68089242824
+        ]
+      ],
+      "roc_auc": 0.8372741207484667
+    }
+  },
+  "subgroup_metrics": {
+    "evaluation_split": "held-out economies only",
+    "survey_weighted": true,
+    "decision_threshold": 0.5,
+    "confidence_interval_method": "Unweighted Wilson 95% intervals are reported alongside weighted point estimates; they do not account for complex survey design.",
+    "regional_cross_validation": "Region-specific weighted error rates are included for each of the selected model's three economy-grouped validation folds.",
+    "interpretation": "Descriptive subgroup comparisons on held-out survey respondents; not a fairness certification or causal analysis.",
+    "by_feature": {
+      "female": {
+        "minimum_group_rows": 100,
+        "excluded_small_group_count": 0,
+        "decision_threshold": 0.5,
+        "groups": [
+          {
+            "group": "1",
+            "rows": 18428,
+            "positive_rows": 11685,
+            "negative_rows": 6743,
+            "survey_weight_sum": 18150.161772478867,
+            "positive_survey_weight_sum": 11079.95497272471,
+            "negative_survey_weight_sum": 7070.206799754156,
+            "observed_access_rate": 0.6104603976326686,
+            "predicted_access_rate": 0.6196991990438852,
+            "true_positive_count": 9891,
+            "false_negative_count": 1794,
+            "false_positive_count": 2188,
+            "true_negative_count": 4555,
+            "true_positive_weight": 9176.258054122645,
+            "false_negative_weight": 1903.6969186020663,
+            "false_positive_weight": 2071.382658799451,
+            "true_negative_weight": 4998.824140954705,
+            "true_positive_rate": 0.8281855004566033,
+            "false_positive_rate": 0.2929734189488597,
+            "false_negative_rate": 0.17181449954339675,
+            "false_positive_rate_unweighted": 0.3244846507489248,
+            "false_positive_rate_unweighted_wilson_95": [
+              0.31341261050054103,
+              0.33575655785075775
+            ]
+          },
+          {
+            "group": "2",
+            "rows": 17138,
+            "positive_rows": 11833,
+            "negative_rows": 5305,
+            "survey_weight_sum": 17415.838227499582,
+            "positive_survey_weight_sum": 11466.381731711208,
+            "negative_survey_weight_sum": 5949.456495788372,
+            "observed_access_rate": 0.6583881626556343,
+            "predicted_access_rate": 0.7034405651223562,
+            "true_positive_count": 10531,
+            "false_negative_count": 1302,
+            "false_positive_count": 2457,
+            "true_negative_count": 2848,
+            "true_positive_weight": 9900.422838305552,
+            "false_negative_weight": 1565.9588934056555,
+            "false_positive_weight": 2350.5842465262876,
+            "true_negative_weight": 3598.8722492620836,
+            "true_positive_rate": 0.8634304238210674,
+            "false_positive_rate": 0.3950922656868353,
+            "false_negative_rate": 0.13656957617893264,
+            "false_positive_rate_unweighted": 0.4631479736098021,
+            "false_positive_rate_unweighted_wilson_95": [
+              0.4497613205893709,
+              0.476587958621002
+            ]
+          }
+        ]
+      },
+      "inc_q": {
+        "minimum_group_rows": 100,
+        "excluded_small_group_count": 0,
+        "decision_threshold": 0.5,
+        "groups": [
+          {
+            "group": "1.0",
+            "rows": 5939,
+            "positive_rows": 3401,
+            "negative_rows": 2538,
+            "survey_weight_sum": 7102.223107402637,
+            "positive_survey_weight_sum": 3903.772100097821,
+            "negative_survey_weight_sum": 3198.451007304814,
+            "observed_access_rate": 0.5496549518458418,
+            "predicted_access_rate": 0.5823842384112425,
+            "true_positive_count": 2752,
+            "false_negative_count": 649,
+            "false_positive_count": 885,
+            "true_negative_count": 1653,
+            "true_positive_weight": 3099.5873162769685,
+            "false_negative_weight": 804.184783820853,
+            "false_positive_weight": 1036.635479154445,
+            "true_negative_weight": 2161.8155281503705,
+            "true_positive_rate": 0.7939980195563412,
+            "false_positive_rate": 0.32410547380182303,
+            "false_negative_rate": 0.20600198044365903,
+            "false_positive_rate_unweighted": 0.3486997635933806,
+            "false_positive_rate_unweighted_wilson_95": [
+              0.3304006422176888,
+              0.36745620194743894
+            ]
+          },
+          {
+            "group": "2.0",
+            "rows": 6457,
+            "positive_rows": 3999,
+            "negative_rows": 2458,
+            "survey_weight_sum": 7106.132207367313,
+            "positive_survey_weight_sum": 4208.15307275827,
+            "negative_survey_weight_sum": 2897.9791346090433,
+            "observed_access_rate": 0.5921861499277272,
+            "predicted_access_rate": 0.6190291341136622,
+            "true_positive_count": 3372,
+            "false_negative_count": 627,
+            "false_positive_count": 873,
+            "true_negative_count": 1585,
+            "true_positive_weight": 3441.702335533568,
+            "false_negative_weight": 766.4507372247022,
+            "false_positive_weight": 957.200531690226,
+            "true_negative_weight": 1940.7786029188173,
+            "true_positive_rate": 0.8178652905507724,
+            "false_positive_rate": 0.3302993179829636,
+            "false_negative_rate": 0.18213470944922766,
+            "false_positive_rate_unweighted": 0.355166802278275,
+            "false_positive_rate_unweighted_wilson_95": [
+              0.3364872656204221,
+              0.37429833454528805
+            ]
+          },
+          {
+            "group": "3.0",
+            "rows": 6910,
+            "positive_rows": 4557,
+            "negative_rows": 2353,
+            "survey_weight_sum": 7116.27415478355,
+            "positive_survey_weight_sum": 4562.474558335678,
+            "negative_survey_weight_sum": 2553.7995964478714,
+            "observed_access_rate": 0.6411324885886793,
+            "predicted_access_rate": 0.6426181371503285,
+            "true_positive_count": 3891,
+            "false_negative_count": 666,
+            "false_positive_count": 838,
+            "true_negative_count": 1515,
+            "true_positive_weight": 3798.3883033944603,
+            "false_negative_weight": 764.0862549412178,
+            "false_positive_weight": 774.6585374035735,
+            "true_negative_weight": 1779.1410590442983,
+            "true_positive_rate": 0.8325281061468659,
+            "false_positive_rate": 0.3033356800905838,
+            "false_negative_rate": 0.16747189385313416,
+            "false_positive_rate_unweighted": 0.3561410964725882,
+            "false_positive_rate_unweighted_wilson_95": [
+              0.3370415955646745,
+              0.37570955387464566
+            ]
+          },
+          {
+            "group": "4.0",
+            "rows": 7430,
+            "positive_rows": 5114,
+            "negative_rows": 2316,
+            "survey_weight_sum": 7119.767915758894,
+            "positive_survey_weight_sum": 4757.9704180231,
+            "negative_survey_weight_sum": 2361.7974977357926,
+            "observed_access_rate": 0.6682760553882394,
+            "predicted_access_rate": 0.6995345471909948,
+            "true_positive_count": 4530,
+            "false_negative_count": 584,
+            "false_positive_count": 940,
+            "true_negative_count": 1376,
+            "true_positive_weight": 4136.998920348637,
+            "false_negative_weight": 620.9714976744626,
+            "false_positive_weight": 843.5247047067334,
+            "true_negative_weight": 1518.2727930290594,
+            "true_positive_rate": 0.8694881550078085,
+            "false_positive_rate": 0.3571536956557044,
+            "false_negative_rate": 0.13051184499219132,
+            "false_positive_rate_unweighted": 0.4058721934369603,
+            "false_positive_rate_unweighted_wilson_95": [
+              0.38604478265478565,
+              0.42601133939519137
+            ]
+          },
+          {
+            "group": "5.0",
+            "rows": 8830,
+            "positive_rows": 6447,
+            "negative_rows": 2383,
+            "survey_weight_sum": 7121.602614666055,
+            "positive_survey_weight_sum": 5113.96655522105,
+            "negative_survey_weight_sum": 2007.6360594450045,
+            "observed_access_rate": 0.7180920969515305,
+            "predicted_access_rate": 0.7596536849871687,
+            "true_positive_count": 5877,
+            "false_negative_count": 570,
+            "false_positive_count": 1109,
+            "true_negative_count": 1274,
+            "true_positive_weight": 4600.004016874564,
+            "false_negative_weight": 513.9625383464861,
+            "false_positive_weight": 809.9476523707608,
+            "true_negative_weight": 1197.6884070742435,
+            "true_positive_rate": 0.899498259756556,
+            "false_positive_rate": 0.4034335050719624,
+            "false_negative_rate": 0.10050174024344401,
+            "false_positive_rate_unweighted": 0.4653797733948804,
+            "false_positive_rate_unweighted_wilson_95": [
+              0.44542469314378197,
+              0.4854462914412082
+            ]
+          }
+        ]
+      },
+      "regionwb": {
+        "minimum_group_rows": 100,
+        "excluded_small_group_count": 0,
+        "decision_threshold": 0.5,
+        "groups": [
+          {
+            "group": "East Asia & Pacific (excluding high income)",
+            "rows": 6020,
+            "positive_rows": 4318,
+            "negative_rows": 1702,
+            "survey_weight_sum": 6019.999999989838,
+            "positive_survey_weight_sum": 4300.85435691264,
+            "negative_survey_weight_sum": 1719.1456430771987,
+            "observed_access_rate": 0.7144276340398504,
+            "predicted_access_rate": 0.9702367595246977,
+            "true_positive_count": 4276,
+            "false_negative_count": 42,
+            "false_positive_count": 1610,
+            "true_negative_count": 92,
+            "true_positive_weight": 4258.830074914193,
+            "false_negative_weight": 42.02428199844628,
+            "false_positive_weight": 1581.9952174146279,
+            "true_negative_weight": 137.15042566257077,
+            "true_positive_rate": 0.9902288525695128,
+            "false_positive_rate": 0.9202217530464276,
+            "false_negative_rate": 0.00977114743048712,
+            "false_positive_rate_unweighted": 0.9459459459459459,
+            "false_positive_rate_unweighted_wilson_95": [
+              0.9341641607048238,
+              0.9557192409153038
+            ]
+          },
+          {
+            "group": "Europe & Central Asia (excluding high income)",
+            "rows": 4000,
+            "positive_rows": 3462,
+            "negative_rows": 538,
+            "survey_weight_sum": 3999.999999994762,
+            "positive_survey_weight_sum": 3321.103004494574,
+            "negative_survey_weight_sum": 678.8969955001878,
+            "observed_access_rate": 0.8302757511247307,
+            "predicted_access_rate": 0.8937076032329104,
+            "true_positive_count": 3300,
+            "false_negative_count": 162,
+            "false_positive_count": 402,
+            "true_negative_count": 136,
+            "true_positive_weight": 3100.2776617372533,
+            "false_negative_weight": 220.82534275732064,
+            "false_positive_weight": 474.5527511897075,
+            "true_negative_weight": 204.34424431048018,
+            "true_positive_rate": 0.9335084330541782,
+            "false_positive_rate": 0.6990055256321668,
+            "false_negative_rate": 0.06649156694582173,
+            "false_positive_rate_unweighted": 0.7472118959107806,
+            "false_positive_rate_unweighted_wilson_95": [
+              0.7088231135177939,
+              0.7820953934915128
+            ]
+          },
+          {
+            "group": "High income",
+            "rows": 9510,
+            "positive_rows": 8655,
+            "negative_rows": 855,
+            "survey_weight_sum": 9509.999999972399,
+            "positive_survey_weight_sum": 8522.214670053729,
+            "negative_survey_weight_sum": 987.7853299186686,
+            "observed_access_rate": 0.8961319316591444,
+            "predicted_access_rate": 0.9998820595415884,
+            "true_positive_count": 8655,
+            "false_negative_count": 0,
+            "false_positive_count": 854,
+            "true_negative_count": 1,
+            "true_positive_weight": 8522.214670053729,
+            "false_negative_weight": 0.0,
+            "false_positive_weight": 986.6637161591789,
+            "true_negative_weight": 1.12161375948982,
+            "true_positive_rate": 1.0,
+            "false_positive_rate": 0.9988645166864525,
+            "false_negative_rate": 0.0,
+            "false_positive_rate_unweighted": 0.9988304093567252,
+            "false_positive_rate_unweighted_wilson_95": [
+              0.9934049346789209,
+              0.9997935086883627
+            ]
+          },
+          {
+            "group": "Latin America & Caribbean (excluding high income)",
+            "rows": 4004,
+            "positive_rows": 2507,
+            "negative_rows": 1497,
+            "survey_weight_sum": 4004.0000000023056,
+            "positive_survey_weight_sum": 2415.663425587661,
+            "negative_survey_weight_sum": 1588.3365744146442,
+            "observed_access_rate": 0.6033125438527148,
+            "predicted_access_rate": 0.4729138700531779,
+            "true_positive_count": 1755,
+            "false_negative_count": 752,
+            "false_positive_count": 467,
+            "true_negative_count": 1030,
+            "true_positive_weight": 1495.3128168663116,
+            "false_negative_weight": 920.3506087213498,
+            "false_positive_weight": 398.23431882770353,
+            "true_negative_weight": 1190.1022555869406,
+            "true_positive_rate": 0.6190071021597494,
+            "false_positive_rate": 0.25072413822269773,
+            "false_negative_rate": 0.3809928978402507,
+            "false_positive_rate_unweighted": 0.3119572478289913,
+            "false_positive_rate_unweighted_wilson_95": [
+              0.2889947787724478,
+              0.3358823215427415
+            ]
+          },
+          {
+            "group": "Middle East & North Africa (excluding high income)",
+            "rows": 3022,
+            "positive_rows": 1325,
+            "negative_rows": 1697,
+            "survey_weight_sum": 3022.0000000055584,
+            "positive_survey_weight_sum": 1139.0155230718372,
+            "negative_survey_weight_sum": 1882.9844769337215,
+            "observed_access_rate": 0.3769078501223502,
+            "predicted_access_rate": 0.303210050489535,
+            "true_positive_count": 765,
+            "false_negative_count": 560,
+            "false_positive_count": 465,
+            "true_negative_count": 1232,
+            "true_positive_weight": 543.5406673640291,
+            "false_negative_weight": 595.4748557078082,
+            "false_positive_weight": 372.7601052170311,
+            "true_negative_weight": 1510.2243717166903,
+            "true_positive_rate": 0.47720215954400846,
+            "false_positive_rate": 0.1979623888477503,
+            "false_negative_rate": 0.5227978404559916,
+            "false_positive_rate_unweighted": 0.2740129640542133,
+            "false_positive_rate_unweighted_wilson_95": [
+              0.25332062792246696,
+              0.29572611242932817
+            ]
+          },
+          {
+            "group": "South Asia",
+            "rows": 1000,
+            "positive_rows": 630,
+            "negative_rows": 370,
+            "survey_weight_sum": 1000.0000000034955,
+            "positive_survey_weight_sum": 575.2568805530419,
+            "negative_survey_weight_sum": 424.74311945045366,
+            "observed_access_rate": 0.5752568805510311,
+            "predicted_access_rate": 0.8891842330277029,
+            "true_positive_count": 607,
+            "false_negative_count": 23,
+            "false_positive_count": 315,
+            "true_negative_count": 55,
+            "true_positive_weight": 546.9361440008853,
+            "false_negative_weight": 28.32073655215661,
+            "false_positive_weight": 342.2480890299256,
+            "true_negative_weight": 82.495030420528,
+            "true_positive_rate": 0.9507685392221131,
+            "false_positive_rate": 0.8057766526571101,
+            "false_negative_rate": 0.04923146077788683,
+            "false_positive_rate_unweighted": 0.8513513513513513,
+            "false_positive_rate_unweighted_wilson_95": [
+              0.8114995889997245,
+              0.8839823963857005
+            ]
+          },
+          {
+            "group": "Sub-Saharan Africa (excluding high income)",
+            "rows": 8010,
+            "positive_rows": 2621,
+            "negative_rows": 5389,
+            "survey_weight_sum": 8010.00000001009,
+            "positive_survey_weight_sum": 2272.2288437624375,
+            "negative_survey_weight_sum": 5737.7711562476525,
+            "observed_access_rate": 0.2836740129537547,
+            "predicted_access_rate": 0.10924863482874639,
+            "true_positive_count": 1064,
+            "false_negative_count": 1557,
+            "false_positive_count": 532,
+            "true_negative_count": 4857,
+            "true_positive_weight": 609.5688574917972,
+            "false_negative_weight": 1662.6599862706403,
+            "false_positive_weight": 265.51270748756383,
+            "true_negative_weight": 5472.258448760089,
+            "true_positive_rate": 0.2682691310627196,
+            "false_positive_rate": 0.04627453766580715,
+            "false_negative_rate": 0.7317308689372803,
+            "false_positive_rate_unweighted": 0.09871961402857674,
+            "false_positive_rate_unweighted_wilson_95": [
+              0.09103926541796743,
+              0.10697164719176643
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "calibration": {
+    "survey_weighted_brier_score": 0.1561183760143929,
+    "survey_weighted_expected_calibration_error": 0.02094877454744675,
+    "binning": "10 equal-width probability bins",
+    "bins": [
+      {
+        "lower_bound": 0.0,
+        "upper_bound": 0.1,
+        "rows": 258,
+        "survey_weight_sum": 362.68464796545163,
+        "mean_predicted_probability": 0.08443152263990987,
+        "observed_access_rate": 0.10362560856858936
+      },
+      {
+        "lower_bound": 0.1,
+        "upper_bound": 0.2,
+        "rows": 1800,
+        "survey_weight_sum": 2444.0237181579378,
+        "mean_predicted_probability": 0.15642121171289075,
+        "observed_access_rate": 0.1545851563832091
+      },
+      {
+        "lower_bound": 0.2,
+        "upper_bound": 0.3,
+        "rows": 3134,
+        "survey_weight_sum": 3736.3178507780294,
+        "mean_predicted_probability": 0.2482684481888922,
+        "observed_access_rate": 0.2381530784905402
+      },
+      {
+        "lower_bound": 0.3,
+        "upper_bound": 0.4,
+        "rows": 2657,
+        "survey_weight_sum": 2869.478705439013,
+        "mean_predicted_probability": 0.3495656183661065,
+        "observed_access_rate": 0.3290716079164674
+      },
+      {
+        "lower_bound": 0.4,
+        "upper_bound": 0.5,
+        "rows": 2650,
+        "survey_weight_sum": 2654.847279884078,
+        "mean_predicted_probability": 0.45347781574775525,
+        "observed_access_rate": 0.4596057352717301
+      },
+      {
+        "lower_bound": 0.5,
+        "upper_bound": 0.6,
+        "rows": 3691,
+        "survey_weight_sum": 3560.0940280730224,
+        "mean_predicted_probability": 0.5534811740568717,
+        "observed_access_rate": 0.5990203553554493
+      },
+      {
+        "lower_bound": 0.6,
+        "upper_bound": 0.7,
+        "rows": 3879,
+        "survey_weight_sum": 4039.5228093830815,
+        "mean_predicted_probability": 0.645002032269895,
+        "observed_access_rate": 0.699789527857131
+      },
+      {
+        "lower_bound": 0.7,
+        "upper_bound": 0.8,
+        "rows": 3316,
+        "survey_weight_sum": 3184.2554701903573,
+        "mean_predicted_probability": 0.752257577557016,
+        "observed_access_rate": 0.7855906799295055
+      },
+      {
+        "lower_bound": 0.8,
+        "upper_bound": 0.9,
+        "rows": 4411,
+        "survey_weight_sum": 4433.313528085263,
+        "mean_predicted_probability": 0.850378677862932,
+        "observed_access_rate": 0.8560680671004074
+      },
+      {
+        "lower_bound": 0.9,
+        "upper_bound": 1.0,
+        "rows": 9770,
+        "survey_weight_sum": 8281.461962022213,
+        "mean_predicted_probability": 0.957137646763447,
+        "observed_access_rate": 0.9443449497464079
+      }
+    ],
+    "limitation": "Descriptive calibration summary on the evaluation sample; survey-design variance and confidence intervals are not estimated."
+  },
+  "threshold_sensitivity": {
+    "group_feature": "regionwb",
+    "survey_weighted_rates": true,
+    "thresholds": [
+      {
+        "threshold": 0.25,
+        "overall_survey_weighted": {
+          "true_positive_rate": 0.9628711240946655,
+          "false_positive_rate": 0.6979941197543188
+        },
+        "by_group": [
+          {
+            "group": "East Asia & Pacific (excluding high income)",
+            "rows": 6020,
+            "false_positive_count": 1702,
+            "false_negative_count": 0,
+            "true_positive_rate": 1.0,
+            "false_positive_rate": 1.0
+          },
+          {
+            "group": "Europe & Central Asia (excluding high income)",
+            "rows": 4000,
+            "false_positive_count": 514,
+            "false_negative_count": 11,
+            "true_positive_rate": 0.9934204774705047,
+            "false_positive_rate": 0.9373618392979667
+          },
+          {
+            "group": "High income",
+            "rows": 9510,
+            "false_positive_count": 855,
+            "false_negative_count": 0,
+            "true_positive_rate": 1.0,
+            "false_positive_rate": 1.0
+          },
+          {
+            "group": "Latin America & Caribbean (excluding high income)",
+            "rows": 4004,
+            "false_positive_count": 1465,
+            "false_negative_count": 10,
+            "true_positive_rate": 0.9922677517714092,
+            "false_positive_rate": 0.9612313496748645
+          },
+          {
+            "group": "Middle East & North Africa (excluding high income)",
+            "rows": 3022,
+            "false_positive_count": 1288,
+            "false_negative_count": 103,
+            "true_positive_rate": 0.8983089799385872,
+            "false_positive_rate": 0.722883573557978
+          },
+          {
+            "group": "South Asia",
+            "rows": 1000,
+            "false_positive_count": 370,
+            "false_negative_count": 0,
+            "true_positive_rate": 1.0,
+            "false_positive_rate": 1.0
+          },
+          {
+            "group": "Sub-Saharan Africa (excluding high income)",
+            "rows": 8010,
+            "false_positive_count": 2831,
+            "false_negative_count": 523,
+            "true_positive_rate": 0.7003987042077673,
+            "false_positive_rate": 0.4237995328860821
+          }
+        ]
+      },
+      {
+        "threshold": 0.35,
+        "overall_survey_weighted": {
+          "true_positive_rate": 0.9215547175719737,
+          "false_positive_rate": 0.5213304776310002
+        },
+        "by_group": [
+          {
+            "group": "East Asia & Pacific (excluding high income)",
+            "rows": 6020,
+            "false_positive_count": 1702,
+            "false_negative_count": 0,
+            "true_positive_rate": 1.0,
+            "false_positive_rate": 1.0
+          },
+          {
+            "group": "Europe & Central Asia (excluding high income)",
+            "rows": 4000,
+            "false_positive_count": 474,
+            "false_negative_count": 30,
+            "true_positive_rate": 0.9841076427764112,
+            "false_positive_rate": 0.847774140144877
+          },
+          {
+            "group": "High income",
+            "rows": 9510,
+            "false_positive_count": 855,
+            "false_negative_count": 0,
+            "true_positive_rate": 1.0,
+            "false_positive_rate": 1.0
+          },
+          {
+            "group": "Latin America & Caribbean (excluding high income)",
+            "rows": 4004,
+            "false_positive_count": 1110,
+            "false_negative_count": 160,
+            "true_positive_rate": 0.8924973195402183,
+            "false_positive_rate": 0.6632859305190243
+          },
+          {
+            "group": "Middle East & North Africa (excluding high income)",
+            "rows": 3022,
+            "false_positive_count": 883,
+            "false_negative_count": 272,
+            "true_positive_rate": 0.7571969761744761,
+            "false_positive_rate": 0.4530515302593446
+          },
+          {
+            "group": "South Asia",
+            "rows": 1000,
+            "false_positive_count": 370,
+            "false_negative_count": 0,
+            "true_positive_rate": 1.0,
+            "false_positive_rate": 1.0
+          },
+          {
+            "group": "Sub-Saharan Africa (excluding high income)",
+            "rows": 8010,
+            "false_positive_count": 1592,
+            "false_negative_count": 994,
+            "true_positive_rate": 0.48085031492935487,
+            "false_positive_rate": 0.20455879852599396
+          }
+        ]
+      },
+      {
+        "threshold": 0.5,
+        "overall_survey_weighted": {
+          "true_positive_rate": 0.8461099974912962,
+          "false_positive_rate": 0.3396375777889482
+        },
+        "by_group": [
+          {
+            "group": "East Asia & Pacific (excluding high income)",
+            "rows": 6020,
+            "false_positive_count": 1610,
+            "false_negative_count": 42,
+            "true_positive_rate": 0.9902288525695128,
+            "false_positive_rate": 0.9202217530464276
+          },
+          {
+            "group": "Europe & Central Asia (excluding high income)",
+            "rows": 4000,
+            "false_positive_count": 402,
+            "false_negative_count": 162,
+            "true_positive_rate": 0.9335084330541782,
+            "false_positive_rate": 0.6990055256321668
+          },
+          {
+            "group": "High income",
+            "rows": 9510,
+            "false_positive_count": 854,
+            "false_negative_count": 0,
+            "true_positive_rate": 1.0,
+            "false_positive_rate": 0.9988645166864525
+          },
+          {
+            "group": "Latin America & Caribbean (excluding high income)",
+            "rows": 4004,
+            "false_positive_count": 467,
+            "false_negative_count": 752,
+            "true_positive_rate": 0.6190071021597494,
+            "false_positive_rate": 0.25072413822269773
+          },
+          {
+            "group": "Middle East & North Africa (excluding high income)",
+            "rows": 3022,
+            "false_positive_count": 465,
+            "false_negative_count": 560,
+            "true_positive_rate": 0.47720215954400846,
+            "false_positive_rate": 0.1979623888477503
+          },
+          {
+            "group": "South Asia",
+            "rows": 1000,
+            "false_positive_count": 315,
+            "false_negative_count": 23,
+            "true_positive_rate": 0.9507685392221131,
+            "false_positive_rate": 0.8057766526571101
+          },
+          {
+            "group": "Sub-Saharan Africa (excluding high income)",
+            "rows": 8010,
+            "false_positive_count": 532,
+            "false_negative_count": 1557,
+            "true_positive_rate": 0.2682691310627196,
+            "false_positive_rate": 0.04627453766580715
+          }
+        ]
+      },
+      {
+        "threshold": 0.65,
+        "overall_survey_weighted": {
+          "true_positive_rate": 0.6788253705757904,
+          "false_positive_rate": 0.17177566434814448
+        },
+        "by_group": [
+          {
+            "group": "East Asia & Pacific (excluding high income)",
+            "rows": 6020,
+            "false_positive_count": 762,
+            "false_negative_count": 1204,
+            "true_positive_rate": 0.6339390767467068,
+            "false_positive_rate": 0.3677677234464485
+          },
+          {
+            "group": "Europe & Central Asia (excluding high income)",
+            "rows": 4000,
+            "false_positive_count": 218,
+            "false_negative_count": 735,
+            "true_positive_rate": 0.7301717169625525,
+            "false_positive_rate": 0.36225480614372974
+          },
+          {
+            "group": "High income",
+            "rows": 9510,
+            "false_positive_count": 839,
+            "false_negative_count": 15,
+            "true_positive_rate": 0.99562796212735,
+            "false_positive_rate": 0.9645756779750203
+          },
+          {
+            "group": "Latin America & Caribbean (excluding high income)",
+            "rows": 4004,
+            "false_positive_count": 151,
+            "false_negative_count": 1443,
+            "true_positive_rate": 0.34475449527553703,
+            "false_positive_rate": 0.0763121831195486
+          },
+          {
+            "group": "Middle East & North Africa (excluding high income)",
+            "rows": 3022,
+            "false_positive_count": 136,
+            "false_negative_count": 957,
+            "true_positive_rate": 0.1889911118891188,
+            "false_positive_rate": 0.04525924698200414
+          },
+          {
+            "group": "South Asia",
+            "rows": 1000,
+            "false_positive_count": 148,
+            "false_negative_count": 217,
+            "true_positive_rate": 0.6301839774587021,
+            "false_positive_rate": 0.3600533607682673
+          },
+          {
+            "group": "Sub-Saharan Africa (excluding high income)",
+            "rows": 8010,
+            "false_positive_count": 115,
+            "false_negative_count": 2130,
+            "true_positive_rate": 0.11355489873559704,
+            "false_positive_rate": 0.0080389316779286
+          }
+        ]
+      },
+      {
+        "threshold": 0.75,
+        "overall_survey_weighted": {
+          "true_positive_rate": 0.572253045964428,
+          "false_positive_rate": 0.11054325535126472
+        },
+        "by_group": [
+          {
+            "group": "East Asia & Pacific (excluding high income)",
+            "rows": 6020,
+            "false_positive_count": 489,
+            "false_negative_count": 1851,
+            "true_positive_rate": 0.47183891877067197,
+            "false_positive_rate": 0.22059415647763012
+          },
+          {
+            "group": "Europe & Central Asia (excluding high income)",
+            "rows": 4000,
+            "false_positive_count": 130,
+            "false_negative_count": 1309,
+            "true_positive_rate": 0.5481134473635628,
+            "false_positive_rate": 0.20233596060236564
+          },
+          {
+            "group": "High income",
+            "rows": 9510,
+            "false_positive_count": 737,
+            "false_negative_count": 159,
+            "true_positive_rate": 0.9633369138358295,
+            "false_positive_rate": 0.8074923828967195
+          },
+          {
+            "group": "Latin America & Caribbean (excluding high income)",
+            "rows": 4004,
+            "false_positive_count": 27,
+            "false_negative_count": 1998,
+            "true_positive_rate": 0.16637884913837742,
+            "false_positive_rate": 0.017174938189454692
+          },
+          {
+            "group": "Middle East & North Africa (excluding high income)",
+            "rows": 3022,
+            "false_positive_count": 31,
+            "false_negative_count": 1174,
+            "true_positive_rate": 0.0749011561529473,
+            "false_positive_rate": 0.011005390133414809
+          },
+          {
+            "group": "South Asia",
+            "rows": 1000,
+            "false_positive_count": 67,
+            "false_negative_count": 367,
+            "true_positive_rate": 0.379096272324821,
+            "false_positive_rate": 0.1578884631315637
+          },
+          {
+            "group": "Sub-Saharan Africa (excluding high income)",
+            "rows": 8010,
+            "false_positive_count": 21,
+            "false_negative_count": 2349,
+            "true_positive_rate": 0.06050780047072504,
+            "false_positive_rate": 0.0017329858212964074
+          }
+        ]
+      }
+    ],
+    "limitation": "Threshold comparisons do not resolve underlying data or subgroup disparities and are not threshold-selection recommendations."
+  },
+  "permutation_importance": [
+    {
+      "feature": "regionwb",
+      "mean_roc_auc_drop": 0.1719177707712484,
+      "repeat_std": 0.0029094397896470016
+    },
+    {
+      "feature": "educ",
+      "mean_roc_auc_drop": 0.06167109104494343,
+      "repeat_std": 0.0015173334885277448
+    },
+    {
+      "feature": "age",
+      "mean_roc_auc_drop": 0.019366052977094556,
+      "repeat_std": 0.0007780851360718731
+    },
+    {
+      "feature": "emp_in",
+      "mean_roc_auc_drop": 0.013857127217818324,
+      "repeat_std": 0.00048170044908872275
+    },
+    {
+      "feature": "inc_q",
+      "mean_roc_auc_drop": 0.00456382899286889,
+      "repeat_std": 0.000261558467826067
+    },
+    {
+      "feature": "female",
+      "mean_roc_auc_drop": 0.003223228914401447,
+      "repeat_std": 8.150085561808061e-05
+    },
+    {
+      "feature": "urbanicity",
+      "mean_roc_auc_drop": 0.0029492448351604215,
+      "repeat_std": 0.0002527378115376215
+    }
+  ],
+  "model_file": "models\\financial_inclusion.joblib",
+  "limitations": [
+    "Associations are not causal effects.",
+    "This is an individual survey outcome model, not a credit or loan decision.",
+    "Performance is evaluated on economies not seen during model fitting.",
+    "Survey weights are applied, but full design-based variance estimation is not implemented.",
+    "2024 outcome definitions should not be assumed identical across historical waves.",
+    "Subgroup metrics are descriptive and do not establish fairness or absence of bias.",
+    "Large regional error-rate differences in subgroup evaluation require investigation; do not use individual estimates to approve or deny services.",
+    "Model probabilities are not calibrated for decisions and should not be interpreted as credit-risk probabilities."
+  ]
+}

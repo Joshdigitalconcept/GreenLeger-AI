@@ -1,0 +1,185 @@
+{
+  "source_file": "data\\processed\\country_opportunity_context.csv",
+  "analysis_unit": "country/economy-year",
+  "findex_measure": "fiaccount_t_d, formal financial-institution account ownership estimate; represented as a 0-1 proportion.",
+  "survey_wave_summary": [
+    {
+      "year": 2011,
+      "economies": 156,
+      "median": 0.3870410676290535,
+      "mean": 0.4592531903337335,
+      "minimum": 0.0040491151711883,
+      "maximum": 0.997367892497757
+    },
+    {
+      "year": 2014,
+      "economies": 154,
+      "median": 0.5199566721906375,
+      "mean": 0.5356440046328346,
+      "minimum": 0.0349004442022549,
+      "maximum": 1.0
+    },
+    {
+      "year": 2017,
+      "economies": 158,
+      "median": 0.576972044001884,
+      "mean": 0.5820535277700789,
+      "minimum": 0.0857000393149026,
+      "maximum": 0.999173727065608
+    },
+    {
+      "year": 2021,
+      "economies": 135,
+      "median": 0.704718533099745,
+      "mean": 0.6508373734882209,
+      "minimum": 0.0548299401024283,
+      "maximum": 1.0
+    },
+    {
+      "year": 2022,
+      "economies": 16,
+      "median": 0.3312233890656605,
+      "mean": 0.3168027370143439,
+      "minimum": 0.0854967780561718,
+      "maximum": 0.560644953831968
+    },
+    {
+      "year": 2024,
+      "economies": 153,
+      "median": 0.705332707203152,
+      "mean": 0.6370926213013831,
+      "minimum": 0.0945326625355516,
+      "maximum": 0.998548358099717
+    }
+  ],
+  "latest_survey_wave": 2024,
+  "latest_wave_economies": 153,
+  "latest_wave_lowest_access_examples": [
+    {
+      "country_code": "SSD",
+      "country_name": "South Sudan",
+      "formal_account_ownership_rate": 0.0548299401024283
+    },
+    {
+      "country_code": "AFG",
+      "country_name": "Afghanistan",
+      "formal_account_ownership_rate": 0.0965382184434304
+    },
+    {
+      "country_code": "GIN",
+      "country_name": "Guinea",
+      "formal_account_ownership_rate": 0.137707459061996
+    },
+    {
+      "country_code": "SLE",
+      "country_name": "Sierra Leone",
+      "formal_account_ownership_rate": 0.137777878625853
+    },
+    {
+      "country_code": "IRQ",
+      "country_name": "Iraq",
+      "formal_account_ownership_rate": 0.157623938423178
+    }
+  ],
+  "latest_wave_highest_access_examples": [
+    {
+      "country_code": "ISL",
+      "country_name": "Iceland",
+      "formal_account_ownership_rate": 1.0
+    },
+    {
+      "country_code": "DNK",
+      "country_name": "Denmark",
+      "formal_account_ownership_rate": 1.0
+    },
+    {
+      "country_code": "DEU",
+      "country_name": "Germany",
+      "formal_account_ownership_rate": 0.999765938161833
+    },
+    {
+      "country_code": "AUT",
+      "country_name": "Austria",
+      "formal_account_ownership_rate": 0.999507174861928
+    },
+    {
+      "country_code": "GBR",
+      "country_name": "United Kingdom",
+      "formal_account_ownership_rate": 0.997632738299911
+    }
+  ],
+  "environment_comparison_year": 2021,
+  "environment_correlations_with_account_ownership": [
+    {
+      "indicator": "renewable_energy_pct",
+      "n": 121,
+      "spearman_rho": -0.3665562454818685,
+      "interpretation": "negative rank association in this country-year sample; not a causal effect."
+    },
+    {
+      "indicator": "energy_intensity_mj_per_2021_ppp_gdp",
+      "n": 129,
+      "spearman_rho": -0.29181231061722257,
+      "interpretation": "negative rank association in this country-year sample; not a causal effect."
+    },
+    {
+      "indicator": "co2_emissions_tco2e_per_capita",
+      "n": 126,
+      "spearman_rho": 0.8103319240082965,
+      "interpretation": "positive rank association in this country-year sample; not a causal effect."
+    }
+  ],
+  "economic_correlations_with_account_ownership": [
+    {
+      "label": "GDP per capita (PPP)",
+      "indicator": "weo_gross_domestic_product_gdp_per_capita_purchasing_power_parity_ppp_international_dollar_icp_benchmarks_2017_2021",
+      "n": 121,
+      "spearman_rho": 0.8747135799930915,
+      "interpretation": "positive rank association in this country-year sample; not a causal effect."
+    },
+    {
+      "label": "GDP growth",
+      "indicator": "weo_gross_domestic_product_gdp_constant_prices_percent_change",
+      "n": 121,
+      "spearman_rho": 0.14702689520527387,
+      "interpretation": "positive rank association in this country-year sample; not a causal effect."
+    },
+    {
+      "label": "Inflation",
+      "indicator": "weo_all_items_consumer_price_index_cpi_period_average_percent_change",
+      "n": 121,
+      "spearman_rho": -0.3897973838078436,
+      "interpretation": "negative rank association in this country-year sample; not a causal effect."
+    },
+    {
+      "label": "Unemployment",
+      "indicator": "weo_unemployment_rate",
+      "n": 87,
+      "spearman_rho": -0.4250148084020595,
+      "interpretation": "negative rank association in this country-year sample; not a causal effect."
+    }
+  ],
+  "opportunity_screen": {
+    "screening_year": 2021,
+    "definition": "Exploratory follow-up list: country-year rows at or below the 25th percentile of observed formal account ownership and at least two of three measured environmental favorable percentiles at or above 0.5.",
+    "inclusion_rate_threshold": 0.3750310776636475,
+    "candidate_rows": 29,
+    "candidate_file": "data\\processed\\finance_track_opportunity_candidates.csv",
+    "is_investment_recommendation": false
+  },
+  "charts": [
+    "reports\\finance_track\\inclusion_trend.svg",
+    "reports\\finance_track\\inclusion_vs_renewables_2021.svg"
+  ],
+  "latest_extremes_table": "reports\\finance_track\\country_access_extremes_2024.csv",
+  "limitations": [
+    "Survey-wave means/medians are unweighted across economy-level estimates, not global adult-population estimates.",
+    "Country/economy coverage varies by wave; 2022 has unusually few overall-country observations.",
+    "The 2024 Findex account definition changed; comparisons over time are descriptive and not a clean causal trend.",
+    "Environment indicators are country-level, not firm or individual practices.",
+    "Only matched observed years are used; no interpolation is performed.",
+    "Spearman associations are descriptive, unadjusted, and not causal.",
+    "The candidate screen is an exploratory shortlist based on transparent independent thresholds, not a composite sustainability score or investment recommendation.",
+    "The Kaggle MSME candidate is excluded because its provenance and privacy basis remain unverified."
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "unit_of_analysis": "country-year",
+  "findex_selection": "Country database rows where group=all and group2=all; field fiaccount_t_d",
+  "join_method": "Left join on exact uppercase country code and exact year",
+  "findex_country_year_rows": 772,
+  "findex_unique_country_codes": 174,
+  "year_coverage": [
+    2011,
+    2014,
+    2017,
+    2021,
+    2022,
+    2024
+  ],
+  "imf_matched_country_year_rows": 702,
+  "imf_country_year_coverage_rate": 0.9093264248704663,
+  "imf_fas_matched_country_year_rows": 674,
+  "imf_weo_matched_country_year_rows": 700,
+  "environment_indicator_coverage": {
+    "renewable_energy_pct": {
+      "matched_country_year_rows": 578,
+      "coverage_rate": 0.7487046632124352
+    },
+    "energy_intensity_mj_per_2021_ppp_gdp": {
+      "matched_country_year_rows": 587,
+      "coverage_rate": 0.7603626943005182
+    },
+    "co2_emissions_tco2e_per_capita": {
+      "matched_country_year_rows": 726,
+      "coverage_rate": 0.9404145077720207
+    }
+  },
+  "country_year_coverage": [
+    {
+      "year": 2011,
+      "findex_country_rows": 156,
+      "imf_fas_rows_with_any_selected_value": 140,
+      "imf_weo_rows_with_any_selected_value": 140,
+      "environment_rows_with_all_three_indicators": 146
+    },
+    {
+      "year": 2014,
+      "findex_country_rows": 154,
+      "imf_fas_rows_with_any_selected_value": 135,
+      "imf_weo_rows_with_any_selected_value": 140,
+      "environment_rows_with_all_three_indicators": 145
+    },
+    {
+      "year": 2017,
+      "findex_country_rows": 158,
+      "imf_fas_rows_with_any_selected_value": 139,
+      "imf_weo_rows_with_any_selected_value": 144,
+      "environment_rows_with_all_three_indicators": 148
+    },
+    {
+      "year": 2021,
+      "findex_country_rows": 135,
+      "imf_fas_rows_with_any_selected_value": 114,
+      "imf_weo_rows_with_any_selected_value": 121,
+      "environment_rows_with_all_three_indicators": 118
+    },
+    {
+      "year": 2022,
+      "findex_country_rows": 16,
+      "imf_fas_rows_with_any_selected_value": 15,
+      "imf_weo_rows_with_any_selected_value": 16,
+      "environment_rows_with_all_three_indicators": 7
+    },
+    {
+      "year": 2024,
+      "findex_country_rows": 153,
+      "imf_fas_rows_with_any_selected_value": 131,
+      "imf_weo_rows_with_any_selected_value": 139,
+      "environment_rows_with_all_three_indicators": 0
+    }
+  ],
+  "imf_findex_country_name_mismatches": 191,
+  "missing_findex_account_rate_rows": 0,
+  "score_method": "No composite score. Favorable percentiles are separate, within-year rankings for each measured indicator. Inclusion gap rank is based only on the observed Findex account-ownership rate.",
+  "limitations": [
+    "All integrated indicators are country-level; none describe a particular person or business.",
+    "Only exact country-code and year matches are joined; no temporal interpolation is used.",
+    "FAS raw counts and balances may have different units, sectors, and coverage; they are contextual columns, not a common scale.",
+    "Findex and IMF series code prefixes are used as economy codes; review coverage and any naming differences before conclusions.",
+    "Within-year percentile ranks are relative to the available matched countries and are not absolute sustainability thresholds.",
+    "Lower energy intensity and lower CO2 emissions are treated as favorable comparison directions only; this does not certify sustainability.",
+    "No causal or investment-return claim is inferred."
+  ],
+  "output": "data\\processed\\country_opportunity_context.csv"
+}
